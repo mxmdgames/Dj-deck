@@ -248,7 +248,7 @@ kbd{font-family:var(--mono);font-size:10px;background:#22222f;border:1px solid v
       <div class="panel">
         <div class="row"><h2>MPC</h2><span class="lab" id="padStatus">30 real clips · 3 banks</span><div class="spacer"></div>
         <button class="chip" id="fullLevel">FULL LEVEL</button><button class="chip on" id="quantPads">NOTE REPEAT OFF</button></div>
-        <p class="sub">The actual cuts from your tracks — Trixie, Katya, Alaska, Bianca, Jasmine, Latrice, Bob — plus a drum &amp; 808 bank built in F minor so everything locks together. Tap a pad to play it, tap its name corner… no: <b>last pad hit is the selected pad</b> in the editor. Keys <kbd>1</kbd>–<kbd>4</kbd> <kbd>Q</kbd>–<kbd>R</kbd> <kbd>A</kbd>–<kbd>F</kbd> <kbd>Z</kbd>–<kbd>V</kbd> on desktop.</p>
+        <p class="sub">The actual queen cuts — Trixie, Katya, Alaska, Bianca, Jasmine, Latrice, Bob — plus a drum &amp; 808 bank built in F minor so everything locks together. Tap a pad to play it, tap its name corner… no: <b>last pad hit is the selected pad</b> in the editor. Keys <kbd>1</kbd>–<kbd>4</kbd> <kbd>Q</kbd>–<kbd>R</kbd> <kbd>A</kbd>–<kbd>F</kbd> <kbd>Z</kbd>–<kbd>V</kbd> on desktop.</p>
         <div class="banks" id="banks" style="margin-bottom:12px"></div>
         <div class="pads" id="pads"></div>
       </div>
@@ -294,24 +294,6 @@ kbd{font-family:var(--mono);font-size:10px;background:#22222f;border:1px solid v
  <div class="row"><button class="primary" id="recWav">↓ Download WAV</button><button class="ghost" id="recMp3">↓ MP3</button><button class="ghost" id="recDelete">Delete recording</button></div>
  <p class="srcnote" id="recStatus"></p></div></div>
 <div class="toast" id="toast"></div>
-<script src="tracks/t0-0.js"></script>
-<script src="tracks/t0-1.js"></script>
-<script src="tracks/t0-2.js"></script>
-<script src="tracks/t0-3.js"></script>
-<script src="tracks/t0-4.js"></script>
-<script src="tracks/t0-5.js"></script>
-<script src="tracks/t12-0.js"></script>
-<script src="tracks/t12-1.js"></script>
-<script src="tracks/t12-2.js"></script>
-<script src="tracks/t12-3.js"></script>
-<script src="tracks/t12-4.js"></script>
-<script src="tracks/t12-5.js"></script>
-<script src="tracks/t6-0.js"></script>
-<script src="tracks/t6-1.js"></script>
-<script src="tracks/t6-2.js"></script>
-<script src="tracks/t6-3.js"></script>
-<script src="tracks/t6-4.js"></script>
-<script src="tracks/t6-5.js"></script>
 <script src="clips/c0.js"></script>
 <script src="clips/c1.js"></script>
 <script src="clips/c2.js"></script>
@@ -706,10 +688,76 @@ function peaksOf(b,n=900){const d=monoData(b),o=new Float32Array(n),step=d.lengt
   for(let j=a;j<z;j+=Math.max(1,Math.floor(step/60)))m=Math.max(m,Math.abs(d[j]));o[i]=m}return o}
 
 /* ================= DECKS ================= */
+/* Built-in demos are generated in the browser from the synth bank —
+   neutral test loops, not anyone's songs. Real music comes from
+   SoundCloud, Bandcamp, or the user's own uploads. */
 const BUILTIN=[
- {name:"Drag Dance Anthem",file:window.__TRACK0,bpm:148,note:"your track · queens front & center"},
- {name:"I Love Drama — Zeds Dead Mix",file:window.__TRACK6,bpm:145,note:"your track · melodic + heavy"},
- {name:"I Love Drama — Clip-Beat Mix",file:window.__TRACK12,bpm:145,note:"your track · beat built from the cuts"}];
+ {name:"Midnight Warehouse",bpm:124,style:"house",note:"house · four on the floor"},
+ {name:"Bass Pressure",bpm:140,style:"bass",note:"halftime · heavy 808"},
+ {name:"Runway Breaks",bpm:132,style:"breaks",note:"breaks · rolling sub"},
+ {name:"Trap Circuit",bpm:145,style:"trap",note:"trap hats · 808 slide"}];
+const _demoCache={};
+function renderDemo(t){
+ if(_demoCache[t.style])return _demoCache[t.style];
+ if(!SYNTHBUFFERS.kick)buildSynthBank();
+ const beat=60/t.bpm,bar=beat*4,bars=16,dur=bars*bar+1.2,r=AC.sampleRate;
+ const out=AC.createBuffer(2,Math.ceil(dur*r),r);
+ const chans=[out.getChannelData(0),out.getChannelData(1)];
+ function add(name,time,gain,rate){
+  const src=SYNTHBUFFERS[name];if(!src)return;gain=gain==null?1:gain;rate=rate||1;
+  const start=Math.floor(time*r),len=Math.floor(src.length/rate);
+  for(let c=0;c<2;c++){
+   const s=src.getChannelData(Math.min(c,src.numberOfChannels-1)),d=chans[c];
+   for(let i=0;i<len;i++){
+    const o=start+i;if(o<0||o>=d.length)continue;
+    const p=i*rate,j=Math.floor(p),f=p-j;
+    d[o]+=((s[j]||0)*(1-f)+(s[j+1]||0)*f)*gain;
+   }
+  }
+ }
+ const chords=["chFm","chDb","chAb","chEb"],subs=["b808F","b808F","b808Ab","b808C"];
+ const melody=[0,3,7,10,12,10,7,3,0,3,7,12,10,7,3,7];
+ for(let b=0;b<bars;b++){
+  const T=b*bar,intro=b<2,breakdown=(b>=10&&b<12),full=!intro&&!breakdown;
+  const step=(s,name,g,rate)=>add(name,T+s*beat/4,g,rate);
+  // harmony + melody (present in intro/breakdown so mixes have somewhere to go)
+  add(chords[b%4],T,breakdown?0.62:0.42);
+  if(b%2===1)add(chords[b%4],T+beat*2.5,0.22);
+  if(!intro)melody.forEach((n,i)=>{if(i%2===0||full&&i%4===3)
+    step(i,"pluck",breakdown?0.5:0.34,Math.pow(2,n/12))});
+  if(breakdown){ if(b===11)add("riser",T+bar-2.2,0.55); continue; }
+  if(t.style==="house"){
+   [0,4,8,12].forEach(s=>step(s,"kick",intro?0.7:0.95));
+   if(!intro){[4,12].forEach(s=>step(s,"clap",0.7));
+    [2,6,10,14].forEach(s=>step(s,"ohat",0.55));
+    for(let s=0;s<16;s+=2)step(s,"hat",s%4?0.35:0.18);
+    [2,6,10,14].forEach(s=>step(s,subs[b%4],0.55));}
+  }else if(t.style==="bass"){
+   [0,7,10].forEach(s=>step(s,"kick",0.95));
+   if(!intro){step(8,"snare",0.9);
+    for(let s=0;s<16;s+=2)step(s,"hat",s%4?0.42:0.22);
+    step(14,"ohat",0.5);
+    step(0,subs[b%4],0.95);step(10,b%4===3?"b808slide":subs[b%4],0.8);}
+  }else if(t.style==="breaks"){
+   [0,6,10].forEach(s=>step(s,"kick",0.92));
+   if(!intro){[4,12].forEach(s=>step(s,"snare",0.85));step(15,"snare",0.35);
+    for(let s=0;s<16;s+=2)step(s,"hat",0.36);step(7,"shaker",0.5);step(14,"ohat",0.45);
+    step(0,subs[b%4],0.85);step(8,subs[b%4],0.7);}
+  }else{ // trap
+   [0,6,10,13].forEach(s=>step(s,"kick",0.9));
+   if(!intro){[4,12].forEach(s=>step(s,"clap",0.85));
+    for(let s=0;s<16;s++)step(s,"hat",s%2?0.22:0.4);
+    step(0,subs[b%4],0.95);if(b%2)step(11,"b808slide",0.8);}
+  }
+  if(full&&b%4===0)add("impact",T,0.35);
+ }
+ // gentle fade at the very end, then tame any overs
+ let peak=0;chans.forEach(d=>{for(let i=0;i<d.length;i++)peak=Math.max(peak,Math.abs(d[i]))});
+ const norm=peak>0.94?0.94/peak:1,fade=Math.floor(0.4*r);
+ chans.forEach(d=>{for(let i=0;i<d.length;i++){
+   d[i]*=norm*(i>d.length-fade?(d.length-i)/fade:1)}});
+ _demoCache[t.style]=out;return out;
+}
 const HOTCOL=["#ff2e7e","#ffb02e","#c6f135","#22d3ee"];
 class Deck{
  constructor(ix){this.ix=ix;this.id=ix?"B":"A";this.buffer=null;this.name="";this.playing=false;
@@ -791,7 +839,7 @@ class Deck{
   else if(this.playing)this.startSrc(this.pos());
   this.ui();
  }
- async loadBuffer(buf,name,knownBPM){
+ async loadBuffer(buf,name,knownBPM,knownGrid,knownKey){
   this.stopSrc();this.playing=false;this.buffer=buf;this.name=name;this.offset=0;this.cue=0;
   this.hot=[null,null,null,null];this.loopBeats=0;this.rate=1;this.synced=false;
   if(this.tempoEl)this.tempoEl.value=0;
@@ -799,9 +847,10 @@ class Deck{
   const saved=SESSION_CUES[name];
   if(saved){this.hot=saved.hot||this.hot;this.cue=saved.cue||0}
   setTimeout(()=>{
-   const a=detectBPMCache(buf);
+   if(knownBPM&&knownGrid!=null){this.bpm=knownBPM;this.grid=knownGrid;this.key=knownKey||"Fm"}
+   else{const a=detectBPMCache(buf);
    this.bpm=knownBPM||a.bpm; this.grid=a.grid%(60/this.bpm);
-   try{this.key=detectKey(buf)}catch(e){this.key="—"}
+   try{this.key=detectKey(buf)}catch(e){this.key="—"}}
    this.ui();this.drawWave();
    toast(`Deck ${this.id}: ${this.bpm} BPM · ${this.key}${CAMELOT[this.key]?" ("+CAMELOT[this.key]+")":""} · grid set`);
   },30);
@@ -811,7 +860,7 @@ class Deck{
   this.el.querySelector(".trackname").textContent=this.name||"Nothing loaded";
   this.el.querySelector(".trackmeta").innerHTML=this.buffer
    ? `<b>${this.bpm?(this.effBPM()).toFixed(1):"…"} BPM</b> · key <b>${this.key}${CAMELOT[this.key]?" "+CAMELOT[this.key]:""}</b> · ${fmt(this.buffer.duration)}${this.synced?" · SYNC":""}`
-   : "pick one of yours below, or drop a file in";
+   : "search SoundCloud / Bandcamp below, upload a file, or try a demo";
   const pb=this.el.querySelector(".playbtn");pb.classList.toggle("on",this.playing);
   pb.textContent=this.playing?"❚❚":"▶";
   this.el.querySelectorAll("[data-loop]").forEach(b=>b.classList.toggle("on",+b.dataset.loop===this.loopBeats));
@@ -1041,12 +1090,13 @@ function deckHTML(d){
   </div>
   <div class="picker">
    <div class="picktabs" role="tablist" aria-label="Deck ${d.id} track source">
-    <button data-pick="my" class="on">MY TRACKS</button><button data-pick="upload">UPLOAD</button><button data-pick="sc">SOUNDCLOUD</button><button data-pick="bc">BANDCAMP</button></div>
-   <div data-pane="my"><div class="lib"></div></div>
+    <button data-pick="sc" class="on">SOUNDCLOUD</button><button data-pick="bc">BANDCAMP</button><button data-pick="upload">UPLOAD</button><button data-pick="my">DEMOS</button></div>
+   <div data-pane="my" class="hidden"><div class="lib"></div>
+    <p class="srcnote">Generated demo loops for testing the decks — intros, drops and breakdowns, all in F minor so they mix with the MPC. Real music: search SoundCloud or Bandcamp, or upload a file.</p></div>
    <div data-pane="upload" class="hidden">
     <label class="ghost" style="display:inline-flex;align-items:center;cursor:pointer;margin-top:8px">↑ Choose a track file<input type="file" accept="audio/*" hidden class="up"></label>
     <p class="srcnote">Full remix chain, always: EQ, filter, tempo, sync, loops, hot cues, chops. The file never leaves this device.</p></div>
-   <div data-pane="sc" class="hidden"></div>
+   <div data-pane="sc"></div>
    <div data-pane="bc" class="hidden"></div>
    <div class="embedhost"></div><div class="modetag"></div>
   </div>
@@ -1066,11 +1116,13 @@ function deckHTML(d){
  // library
  const lib=el.querySelector(".lib");
  BUILTIN.forEach(t=>{const b=document.createElement("button");b.className="libbtn";
-  b.innerHTML=`<span></span><small>${t.bpm} BPM</small>`;b.querySelector("span").textContent="♪ "+t.name;
-  b.onclick=async()=>{ensure();b.querySelector("small").textContent="loading…";
-   try{const r=await fetch(t.file);if(!r.ok)throw new Error(r.status);const buf=await decodeAudio(await r.arrayBuffer());
-    await d.loadBuffer(buf,t.name,t.bpm);b.querySelector("small").textContent=t.bpm+" BPM"}
-   catch(e){b.querySelector("small").textContent="failed";toast("Couldn't load that track — check connection")}};
+  b.innerHTML=`<span></span><small>${t.bpm} BPM</small>`;
+  b.querySelector("span").textContent="♪ "+t.name+" · "+t.note;
+  b.onclick=async()=>{ensure();b.querySelector("small").textContent="building…";
+   await new Promise(r=>setTimeout(r,20));
+   try{await d.loadBuffer(renderDemo(t),t.name+" (demo)",t.bpm,0,"Fm");
+    b.querySelector("small").textContent=t.bpm+" BPM"}
+   catch(e){b.querySelector("small").textContent="failed";toast("Couldn't build that demo — tap POWER and try again")}};
   lib.appendChild(b)});
  wirePicker(d,el);
  el.querySelector(".playbtn").onclick=()=>d.toggle();
