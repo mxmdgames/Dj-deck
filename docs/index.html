@@ -181,6 +181,33 @@ kbd{font-family:var(--mono);font-size:10px;background:#22222f;border:1px solid v
  .deckctl{width:100%}.tempo .tv{width:58px}.knobs{justify-content:space-between}
  .cards{grid-template-columns:minmax(0,1fr)}.transport{gap:7px}
 }
+
+.picktabs{display:flex;gap:5px;margin-top:11px;flex-wrap:wrap}
+.picktabs button{flex:1 1 auto;background:#101018;border:1px solid var(--edge);border-radius:9px;padding:8px 6px;font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.03em;color:var(--dim)}
+.picktabs button.on{color:#14040c;background:var(--acid);border-color:var(--acid)}
+.srcq{display:flex;gap:6px;margin-top:8px}
+.srcq input{flex:1;min-width:0;background:#101018;border:1px solid var(--edge);border-radius:10px;padding:10px 11px;color:var(--ink);font-size:13px}
+.srcnote{font-size:11.5px;color:var(--dim);line-height:1.5;margin:8px 0 0}
+.srcnote a{color:var(--cyan);font-weight:700}
+.sresult{display:flex;gap:9px;align-items:center;background:#101018;border:1px solid var(--edge);border-radius:11px;padding:7px;margin-top:6px}
+.sresult img{width:44px;height:44px;border-radius:7px;object-fit:cover;flex:0 0 auto;background:#20202c}
+.sresult .sm{flex:1;min-width:0}.sresult .st{font-size:12.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sresult .sa{font-family:var(--mono);font-size:10.5px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sresult .sb{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.sresult .sb button,.sresult .sb a{background:#20202c;border:1px solid var(--edge);border-radius:8px;padding:7px 8px;font-family:var(--mono);font-size:10px;font-weight:700;color:var(--ink);text-decoration:none}
+.sresult .sb .loadb{background:var(--pink);color:#14040c;border-color:var(--pink)}
+.embedhost iframe{width:100%;border:0;border-radius:11px;margin-top:8px;background:#101018}
+.modetag{font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.04em;margin-top:7px;color:var(--amber)}
+.modetag.ok{color:var(--acid)}
+.samplestrip{margin-top:10px;border-top:1px solid var(--edge);padding-top:9px}
+.samplestrip .row{flex-wrap:wrap}
+
+.recmodal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(4,4,8,.78)}
+.reccard{background:var(--panel);border:1px solid var(--edge);border-radius:18px;padding:20px;max-width:420px;width:100%}
+.reccard h2{margin:0 0 6px;font-size:19px}.reccard .meta{font-family:var(--mono);font-size:12px;color:var(--dim);line-height:1.7}
+.reccard .row{flex-wrap:wrap;margin-top:14px}
+.tbtn.rec.on{background:var(--red);color:#fff;animation:recpulse 1.2s infinite}
+@keyframes recpulse{50%{opacity:.55}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -261,8 +288,37 @@ kbd{font-family:var(--mono);font-size:10px;background:#22222f;border:1px solid v
     </div>
   </section>
 </div>
+<div class="recmodal hidden" id="recModal" role="dialog" aria-modal="true" aria-labelledby="recTitle">
+ <div class="reccard"><h2 id="recTitle">Set recorded</h2><div class="meta" id="recMeta"></div>
+ <p class="srcnote">Download it now or it's gone — nothing is auto-saved, uploaded, or kept for next session.</p>
+ <div class="row"><button class="primary" id="recWav">↓ Download WAV</button><button class="ghost" id="recMp3">↓ MP3</button><button class="ghost" id="recDelete">Delete recording</button></div>
+ <p class="srcnote" id="recStatus"></p></div></div>
 <div class="toast" id="toast"></div>
-<script src="tracks/t0-0.js"></script><script src="tracks/t0-1.js"></script><script src="tracks/t0-2.js"></script><script src="tracks/t0-3.js"></script><script src="tracks/t0-4.js"></script><script src="tracks/t0-5.js"></script><script src="tracks/t6-0.js"></script><script src="tracks/t6-1.js"></script><script src="tracks/t6-2.js"></script><script src="tracks/t6-3.js"></script><script src="tracks/t6-4.js"></script><script src="tracks/t6-5.js"></script><script src="tracks/t12-0.js"></script><script src="tracks/t12-1.js"></script><script src="tracks/t12-2.js"></script><script src="tracks/t12-3.js"></script><script src="tracks/t12-4.js"></script><script src="tracks/t12-5.js"></script><script>
+<script src="tracks/t0-0.js"></script>
+<script src="tracks/t0-1.js"></script>
+<script src="tracks/t0-2.js"></script>
+<script src="tracks/t0-3.js"></script>
+<script src="tracks/t0-4.js"></script>
+<script src="tracks/t0-5.js"></script>
+<script src="tracks/t12-0.js"></script>
+<script src="tracks/t12-1.js"></script>
+<script src="tracks/t12-2.js"></script>
+<script src="tracks/t12-3.js"></script>
+<script src="tracks/t12-4.js"></script>
+<script src="tracks/t12-5.js"></script>
+<script src="tracks/t6-0.js"></script>
+<script src="tracks/t6-1.js"></script>
+<script src="tracks/t6-2.js"></script>
+<script src="tracks/t6-3.js"></script>
+<script src="tracks/t6-4.js"></script>
+<script src="tracks/t6-5.js"></script>
+<script src="clips/c0.js"></script>
+<script src="clips/c1.js"></script>
+<script src="clips/c2.js"></script>
+<script>
+(function(){var of=window.fetch.bind(window);window.fetch=function(u,o){try{var k=String(u);if(window.__A&&window.__A[k]){var b=atob(window.__A[k]);var a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return Promise.resolve(new Response(a.buffer,{status:200,headers:{"Content-Type":"audio/mpeg"}}));}}catch(e){}return of(u,o);};})();
+</script>
+<script>
 "use strict";
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
@@ -286,6 +342,9 @@ function initAudio(){
  if(AC){AC.resume();return}
  AC=new (window.AudioContext||window.webkitAudioContext)({latencyHint:"interactive"});
  S.ctx=AC;
+ resumeAC();                                   // inside the gesture, before any heavy work
+ try{const b=AC.createBuffer(1,1,AC.sampleRate),o=AC.createBufferSource();o.buffer=b;o.connect(AC.destination);o.start(0)}catch(e){}
+ AC.onstatechange=()=>{audioStatus();if(AC.state==="interrupted")resumeAC()};
  bus=AC.createGain(); padBus=AC.createGain(); padBus.gain.value=1; padBus.connect(bus);
  crushNode=AC.createWaveShaper(); crushNode.curve=crushCurve(0);
  driveNode=AC.createWaveShaper(); driveNode.curve=driveCurve(0); driveNode.oversample="2x";
@@ -319,13 +378,57 @@ function initAudio(){
  decks.forEach(d=>d.buildNodes());
  setInterval(schedulerTick,25);
  requestAnimationFrame(frame);
- $("#power").textContent="● LIVE"; $("#power").classList.add("on");
- toast("Rig is live. Load a track on Deck A, or hit ▶ BEAT.");
+ audioStatus();
+ toast("Rig is on. Load a track on Deck A, or hit ▶ BEAT.");
 }
 function syncDelay(){if(dly)dly.delayTime.setTargetAtTime(clamp(60/S.bpm*FX.dlyBeats,0.02,1.9),AC.currentTime,0.03)}
-function ensure(){ if(!AC)initAudio(); if(AC.state==="suspended")AC.resume(); }
-$("#power").onclick=ensure;
-document.addEventListener("pointerdown",()=>{if(AC&&AC.state==="suspended")AC.resume()},{passive:true});
+/* ---- iOS sound unlock ----
+   Why it was silent: Web Audio alone is muted by the iPhone silent switch, a
+   touch pointerdown does not count as an audio-unlock gesture (touchend /
+   pointerup / click do), and iOS can park the context in "interrupted",
+   not just "suspended". So: ask for a playback audio session, keep an
+   inaudible media element looping (that is what flips the session to
+   playback on older iOS), and retry the resume on every real gesture. */
+let unlockEl=null, blockedToastAt=0;
+function primeOutput(){
+ try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+ if(!unlockEl){unlockEl=document.createElement("audio");
+  unlockEl.src="data:audio/wav;base64,"+(window.__A["assets/unlock.wav"]||"");unlockEl.loop=true;unlockEl.preload="auto";
+  unlockEl.playsInline=true;unlockEl.setAttribute("playsinline","");}
+ if(unlockEl.paused){const q=unlockEl.play();if(q&&q.catch)q.catch(()=>{})}
+}
+function resumeAC(){if(AC&&AC.state!=="running"){const q=AC.resume();if(q&&q.catch)q.catch(()=>{})}}
+function audioStatus(){const b=$("#power");if(!b||!AC)return;
+ const live=AC.state==="running";
+ b.textContent=live?"● LIVE":"🔊 TAP FOR SOUND";b.classList.toggle("on",live)}
+function ensure(){
+ primeOutput();
+ if(!AC)initAudio();
+ resumeAC();audioStatus();
+ setTimeout(()=>{audioStatus();
+  if(AC&&AC.state!=="running"&&Date.now()-blockedToastAt>6000){blockedToastAt=Date.now();
+   toast("Sound is blocked — tap 🔊 TAP FOR SOUND, and check the silent switch / volume")}},450);
+}
+function soundCheck(){
+ if(!AC||!SYNTHBUFFERS.kick)return;
+ const t=AC.currentTime+0.04;
+ playPad(mkPad({synth:"kick"}),t,1);
+ playPad(mkPad({synth:"hat"}),t+0.21,0.9);
+ playPad(mkPad({synth:"clap"}),t+0.42,0.9);
+ if(CLIPBUF.whoop)playPad(mkPad({clip:"whoop"}),t+0.5,1);
+}
+$("#power").onclick=()=>{ensure();soundCheck()};
+["pointerup","touchend","click","keydown"].forEach(ev=>
+ document.addEventListener(ev,()=>{if(AC){primeOutput();resumeAC()}},{passive:true,capture:true}));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&AC){resumeAC();audioStatus()}});
+/* decodeAudioData: promise where offered, callback where not */
+function decodeAudio(ab){return new Promise((res,rej)=>{
+ let done=false;const ok=b=>{if(!done){done=true;res(b)}},no=e=>{if(!done){done=true;rej(e)}};
+ try{const q=AC.decodeAudioData(ab,ok,no);if(q&&q.then)q.then(ok,no)}catch(e){no(e)}})}
+window.__dj={state:()=>AC?AC.state:"none",clips:()=>Object.keys(CLIPBUF).length,
+ unlockPlaying:()=>!!(unlockEl&&!unlockEl.paused),
+ level:()=>{if(!masterAn)return 0;const d=new Float32Array(masterAn.fftSize);
+  masterAn.getFloatTimeDomainData(d);let m=0;d.forEach(v=>m=Math.max(m,Math.abs(v)));return m}};
 $("#masterVol").oninput=e=>{if(master)master.gain.setTargetAtTime(+e.target.value,AC.currentTime,0.02)};
 
 /* ---------- knobs: drag vertical, wheel fine, double-tap reset ---------- */
@@ -382,12 +485,13 @@ const SYNTH={
    const env=Math.min(1,t*400)*Math.exp(-t/(dec*0.42));
    d[i]=Math.tanh((Math.sin(ph)+Math.sin(ph*2)*0.12*drv*3)*(1+drv))*env*0.92}},dec+0.3)},
  chord(p={}){const root=p.note??41,dec=p.decay??1.6,minor=p.minor!==false;
-   const iv=minor?[0,3,7,12,15]:[0,4,7,12,16];
+   const iv=minor?[0,3,7,12,15]:[0,4,7,12,16],oscs=[];
+   iv.forEach((n,j)=>{const f=440*Math.pow(2,(root+n-69)/12);
+     [-9,-4,0,5,10].forEach(det=>oscs.push([f*Math.pow(2,det/1200),j*0.37+det*0.013]))});
    return bufFrom((d,r,c)=>{let lp=0;
    for(let i=0;i<d.length;i++){const t=i/r;let s=0;
-     iv.forEach((n,j)=>{const f=440*Math.pow(2,(root+n-69)/12);
-       [-9,-4,0,5,10].forEach(det=>{const ph=((f*Math.pow(2,det/1200))*t+(j*0.37+det*0.013)+(c?0.21:0))%1;s+=(ph*2-1)})});
-     s/=iv.length*5; const cut=0.05+0.3*Math.exp(-t*1.4); lp+=(s-lp)*cut;
+     for(let k=0;k<oscs.length;k++){const ph=(oscs[k][0]*t+oscs[k][1]+(c?0.21:0))%1;s+=(ph*2-1)}
+     s/=oscs.length; const cut=0.05+0.3*Math.exp(-t*1.4); lp+=(s-lp)*cut;
      d[i]=lp*Math.min(1,t*90)*Math.exp(-t/(dec*0.5))*1.5}},dec+0.4,true)},
  pluck(p={}){const note=p.note??53,dec=p.decay??0.7;const f=440*Math.pow(2,(note-69)/12)*Math.pow(2,(p.tune||0)/12);
    return bufFrom((d,r)=>{let lp=0;for(let i=0;i<d.length;i++){const t=i/r,ph=(f*t)%1;
@@ -440,9 +544,11 @@ const CLIPBUF={};
 async function loadClips(){
  const ids=Object.keys(CLIPS);let done=0;
  await Promise.all(ids.map(async id=>{
-  try{const r=await fetch("assets/clips/"+id+".mp3");CLIPBUF[id]=await AC.decodeAudioData(await r.arrayBuffer())}catch(e){}
+  for(let a=0;a<2&&!CLIPBUF[id];a++){try{const r=await fetch("assets/clips/"+id+".mp3");
+    if(!r.ok)throw new Error(r.status);CLIPBUF[id]=await decodeAudio(await r.arrayBuffer())}catch(e){}}
   done++;const el=$("#padStatus");if(el)el.textContent=done<ids.length?`loading clips ${done}/${ids.length}…`:`${ids.length} real clips · 3 banks`;
  }));
+ if(!Object.keys(CLIPBUF).length)toast("Queen clips didn't load — drums and decks still work. Check connection and reload.");
  renderPads();renderPadEditor();
 }
 function mkPad(o){return Object.assign({pitch:0,vol:1,choke:0,filter:1,decay:0,start:0,end:1,reverse:false,buffer:null},o)}
@@ -750,6 +856,163 @@ function applyXfade(){
  const a=aSmooth*(1-c)+sharp(x)*c, b=bSmooth*(1-c)+sharp(1-x)*c;
  decks.forEach((d,i)=>{if(d.xg)d.xg.gain.setTargetAtTime(i?b:a,AC.currentTime,0.012)});
 }
+
+/* ================= SOUNDCLOUD / BANDCAMP IN THE DECK PICKER =================
+   Encore's proven adapters (encore-hosting lib/embeds.js) run server-side
+   for a hard reason, verified 2026-12-20: soundcloud.com search HTML,
+   Bandcamp search + track pages, and both CDNs (bcbits / sndcdn) send no
+   CORS headers, so no browser can read them directly, and encoreroo.com's
+   /api/sampler is same-origin-only (no ACAO, CORP same-site, stream = 302
+   to a no-CORS CDN). So this client does three things, in order:
+   1. Ask Encore's API anyway — the day it allows this origin (and proxies
+      stream bytes instead of redirecting), inline results + full WebAudio
+      remix routing light up with zero code change here.
+   2. SoundCloud oEmbed (the one CORS-open route): paste a track link, get
+      artwork/title/artist and the official player in the deck.
+   3. Honest link-out search + paste-the-link-back, labeled as such.
+   A track that decodes into a buffer is REMIX-READY (whole deck chain +
+   chops); an official-player embed is playback only, and says so. */
+const ENCORE_API="https://encoreroo.com";
+let lastChopIx=0;
+function subBuffer(buf,a,b){const r=buf.sampleRate,i0=Math.max(0,Math.floor(a*r)),
+ i1=Math.min(buf.length,Math.ceil(b*r)),n=Math.max(1,i1-i0),o=AC.createBuffer(buf.numberOfChannels,n,r);
+ for(let c=0;c<buf.numberOfChannels;c++)o.getChannelData(c).set(buf.getChannelData(c).subarray(i0,i1));return o}
+function embedUrlFor(t){
+ if(t.embedUrl)return t.embedUrl;
+ if(t.source==="SoundCloud")return "https://w.soundcloud.com/player/?url="+encodeURIComponent(t.pageUrl)+
+  "&color=%23ff2e7e&auto_play=true&hide_related=true&show_comments=false&show_user=true&show_reposts=false&show_teaser=false&visual=false";
+ return null}
+function mountEmbed(d,t,why){
+ const host=d.el.querySelector(".embedhost"),tag=d.el.querySelector(".modetag"),u=embedUrlFor(t);
+ host.innerHTML="";
+ if(!u){tag.className="modetag";tag.textContent="No embeddable player for this link — open the original, or download it and use Upload for the full chain.";return}
+ const f=document.createElement("iframe");
+ f.src=u;f.height=t.source==="Bandcamp"?120:166;f.loading="lazy";
+ f.setAttribute("allow","autoplay; encrypted-media");f.title=t.title+" — "+t.source+" player";
+ host.appendChild(f);
+ tag.className="modetag";
+ tag.textContent="OFFICIAL PLAYER · plays in Deck "+d.id+", but "+t.source+" blocks WebAudio routing (CORS), so no EQ / tempo / chop on this one"+(why?" — "+why:"")+". Upload the file for the full remix chain.";
+}
+async function loadStreamToDeck(d,t,btn){
+ ensure();
+ const tag=d.el.querySelector(".modetag");
+ if(btn)btn.textContent="…";
+ try{ // Encore stream resolution: full buffer if/when CORS allows it
+  const r=await fetch(ENCORE_API+"/api/sampler?stream=1&url="+encodeURIComponent(t.pageUrl),
+   {signal:AbortSignal.timeout?AbortSignal.timeout(20000):undefined});
+  if(!r.ok)throw new Error(r.status);
+  const buf=await decodeAudio(await r.arrayBuffer());
+  await d.loadBuffer(buf,(t.artist?t.artist+" — ":"")+t.title);
+  d.el.querySelector(".embedhost").innerHTML="";
+  tag.className="modetag ok";
+  tag.textContent="REMIX-READY · full deck chain — EQ, filter, FX, crossfader, tempo, sync, loops, hot cues, and ✂ chops to the MPC.";
+  toast("Deck "+d.id+": "+t.title+" — remix-ready");
+ }catch(e){ mountEmbed(d,t,"stream proxy not open to this site yet") }
+ if(btn)btn.textContent="LOAD "+d.id;
+}
+function resultRow(d,t){
+ const e=document.createElement("div");e.className="sresult";
+ e.innerHTML=`<img alt=""><div class="sm"><div class="st"></div><div class="sa"></div></div>
+  <div class="sb"><button class="pv">▶</button><button class="loadb">LOAD ${d.id}</button><a target="_blank" rel="noopener">↗</a></div>`;
+ const img=e.querySelector("img");
+ if(t.artwork){img.src=t.artwork;img.alt=t.title+" artwork"}else img.remove();
+ e.querySelector(".st").textContent=t.title;
+ e.querySelector(".sa").textContent=[t.artist,t.album,t.durationSec?fmt(t.durationSec):null,
+  t.kind==="preview"?"30s preview":null].filter(Boolean).join(" · ");
+ const a=e.querySelector("a");a.href=t.pageUrl;a.setAttribute("aria-label","Open original on "+t.source);
+ e.querySelector(".pv").onclick=()=>{ensure();mountEmbed(d,t,"preview")};
+ e.querySelector(".loadb").onclick=ev=>loadStreamToDeck(d,t,ev.currentTarget);
+ return e}
+function buildSourcePane(d,host,source){
+ const isSC=source==="SoundCloud";
+ host.innerHTML=`
+  <form class="srcq"><input type="search" enterkeyhint="search" aria-label="Search ${source} by artist" placeholder="${isSC?"Artist on SoundCloud…":"Artist on Bandcamp…"}"><button class="ghost" type="submit">Search</button></form>
+  <div class="srcout"></div>
+  <form class="srcq"><input type="url" inputmode="url" aria-label="Paste a ${source} track link" placeholder="…or paste a ${isSC?"soundcloud.com":"bandcamp.com"} track link"><button class="ghost" type="submit">Get it</button></form>
+  <p class="srcnote">${isSC?"Paste any public track link and it plays right here in the deck.":"Public tracks only; paywalled or non-streaming releases stay link-out."}</p>`;
+ const out=host.querySelector(".srcout"),forms=host.querySelectorAll("form");
+ forms[0].onsubmit=async ev=>{ev.preventDefault();ensure();
+  const q=forms[0].querySelector("input").value.trim();if(!q)return;
+  out.innerHTML='<p class="srcnote">Searching '+source+' via Encore…</p>';
+  let tracks=null;
+  try{const r=await fetch(ENCORE_API+"/api/sampler?artist="+encodeURIComponent(q)+"&limit=5",
+    {signal:AbortSignal.timeout?AbortSignal.timeout(12000):undefined});
+   if(r.ok){const j=await r.json();tracks=(j.tracks||[]).filter(t=>t.source===source)}}catch(e){}
+  out.innerHTML="";
+  if(tracks&&tracks.length){tracks.forEach(t=>out.appendChild(resultRow(d,t)));return}
+  const searchUrl=isSC?"https://soundcloud.com/search/sounds?q="+encodeURIComponent(q)
+                      :"https://bandcamp.com/search?q="+encodeURIComponent(q)+"&item_type=t";
+  const note=document.createElement("p");note.className="srcnote";
+  note.innerHTML=(tracks?"No exact-artist "+source+" tracks for that name. "
+    :"Inline "+source+" results are blocked by CORS until Encore's API opens to this site — no fake results. ")+
+   '<a target="_blank" rel="noopener">Search “<span></span>” on '+source+' ↗</a>, copy the track link, paste it below — it plays in this deck.';
+  note.querySelector("a").href=searchUrl;note.querySelector("span").textContent=q;
+  out.appendChild(note)};
+ forms[1].onsubmit=async ev=>{ev.preventDefault();ensure();
+  const raw=forms[1].querySelector("input").value.trim();if(!raw)return;
+  out.innerHTML='<p class="srcnote">Fetching that track…</p>';
+  try{
+   if(isSC){
+    if(!/^https:\/\/(www\.)?soundcloud\.com\/[^/]+\/[^/?#]+/.test(raw))throw new Error("shape");
+    const pageUrl=raw.split(/[?#]/)[0];
+    const r=await fetch("https://soundcloud.com/oembed?format=json&url="+encodeURIComponent(pageUrl));
+    if(!r.ok)throw new Error(r.status);
+    const j=await r.json();
+    out.innerHTML="";
+    out.appendChild(resultRow(d,{source,title:(j.title||"SoundCloud track").replace(/\s+by\s+.+$/,""),
+     artist:j.author_name||"",artwork:j.thumbnail_url||null,pageUrl}));
+   }else{
+    const m=raw.match(/^https:\/\/([a-z0-9-]+)\.bandcamp\.com\/(track|album)\/([a-z0-9-]+)/i);
+    if(!m)throw new Error("shape");
+    out.innerHTML="";
+    out.appendChild(resultRow(d,{source,title:m[3].replace(/-/g," "),artist:m[1].replace(/-/g," "),
+     artwork:null,pageUrl:"https://"+m[1].toLowerCase()+".bandcamp.com/"+m[2]+"/"+m[3]}));
+    const n=document.createElement("p");n.className="srcnote";
+    n.textContent="Bandcamp gives browsers no metadata or stream route (CORS) — LOAD tries Encore's stream proxy, ↗ opens the original, and Upload is the guaranteed full-chain path.";
+    out.appendChild(n);
+   }
+  }catch(e){out.innerHTML='<p class="srcnote">That link didn\'t resolve — check it is a public '+source+' track page.</p>'}};
+}
+function wirePicker(d,el){
+ el.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{
+  el.querySelectorAll("[data-pick]").forEach(x=>x.classList.toggle("on",x===b));
+  el.querySelectorAll("[data-pane]").forEach(x=>x.classList.toggle("hidden",x.dataset.pane!==b.dataset.pick))});
+ buildSourcePane(d,el.querySelector('[data-pane="sc"]'),"SoundCloud");
+ buildSourcePane(d,el.querySelector('[data-pane="bc"]'),"Bandcamp");
+ // ---- sample this deck: in/out, bar grabs, pads, slices, loop ----
+ let sIn=null,sOut=null;
+ const info=el.querySelector(".sampinfo");
+ const show=()=>{info.textContent=sIn==null?"":fmt(sIn)+" → "+(sOut==null?"…":fmt(sOut)+"  ("+(sOut-sIn).toFixed(2)+"s)")};
+ const section=()=>{ if(!d.buffer){toast("Load a track on Deck "+d.id+" first — buffer tracks chop; official-player embeds can't (CORS)");return null}
+  let a=sIn,b=sOut;
+  if(a==null){const bl=d.bpm?60/d.bpm*4:2;a=clamp(d.pos()-bl,0,d.buffer.duration);b=d.pos()}
+  if(b==null||b<=a)b=clamp(a+(d.bpm?60/d.bpm*4:2),0,d.buffer.duration);
+  return [clamp(a,0,d.buffer.duration-.05),clamp(b,0,d.buffer.duration)]};
+ el.querySelectorAll("[data-s]").forEach(btn=>btn.onclick=()=>{ensure();
+  const k=btn.dataset.s;
+  if(k==="in"||k==="out"){if(!d.buffer)return toast("Load a track first");
+   const t=d.bpm?d.nearestBeat(d.pos()):d.pos();
+   if(k==="in"){sIn=t;if(sOut!=null&&sOut<=sIn)sOut=null}else sOut=t;show();return}
+  if(k[0]==="b"){if(!d.buffer)return toast("Load a track first");
+   const bars=+k[1],len=(d.bpm?60/d.bpm*4:2)*bars,end=d.pos()||len;
+   sOut=clamp(end,0,d.buffer.duration);sIn=clamp(sOut-len,0,d.buffer.duration);
+   if(d.bpm)sIn=clamp(d.nearestBeat(sIn),0,d.buffer.duration);show();
+   toast(bars+" bar"+(bars>1?"s":"")+" grabbed off Deck "+d.id);return}
+  const sec=section();if(!sec)return;const [a,b]=sec;
+  if(k==="loop"){ if(d.bpm){d.loopStart=a;d.loopBeats=(b-a)/(60/d.bpm);d.playing=true;d.startSrc(a);d.ui();
+     toast("Deck "+d.id+" looping your section")}else toast("No tempo yet — set BPM to loop a section");return}
+  if(k==="pad"){ const i=firstEmptyYours();
+   BANKS[3].pads[i]=mkPad({name:(d.name||"Deck "+d.id).slice(0,24),sub:"chop "+fmt(a)+" · "+(b-a).toFixed(1)+"s",
+    buffer:subBuffer(d.buffer,a,b),color:"var(--amber)"});
+   lastChopIx=i;bankIx=3;selPad=i;renderBanks();renderPads();renderPadEditor();
+   toast("Section → MPC pad "+(i+1)+" (Yours). Pitch it in the editor, flip it in the looper.");return}
+  if(k==="slice"){ const n=8,len=(b-a)/n;
+   for(let i=0;i<n;i++)BANKS[3].pads[i]=mkPad({name:(d.name||"Deck "+d.id).slice(0,20)+" "+(i+1),
+    sub:"slice "+(i+1)+"/8 · Deck "+d.id,buffer:subBuffer(d.buffer,a+i*len,a+(i+1)*len),choke:1,color:"var(--amber)"});
+   lastChopIx=0;bankIx=3;selPad=0;renderBanks();renderPads();renderPadEditor();showTab("mpc");
+   toast("8 slices on the MPC — choke group on, play them like drums");return}
+ })}
+
 function deckHTML(d){
  const el=document.createElement("div");el.className="panel deck"+(d.ix?" b":"");d.el=el;
  el.innerHTML=`
@@ -776,9 +1039,27 @@ function deckHTML(d){
     <div class="knobs eqknobs"></div>
    </div>
   </div>
-  <div class="lib"></div>
+  <div class="picker">
+   <div class="picktabs" role="tablist" aria-label="Deck ${d.id} track source">
+    <button data-pick="my" class="on">MY TRACKS</button><button data-pick="upload">UPLOAD</button><button data-pick="sc">SOUNDCLOUD</button><button data-pick="bc">BANDCAMP</button></div>
+   <div data-pane="my"><div class="lib"></div></div>
+   <div data-pane="upload" class="hidden">
+    <label class="ghost" style="display:inline-flex;align-items:center;cursor:pointer;margin-top:8px">↑ Choose a track file<input type="file" accept="audio/*" hidden class="up"></label>
+    <p class="srcnote">Full remix chain, always: EQ, filter, tempo, sync, loops, hot cues, chops. The file never leaves this device.</p></div>
+   <div data-pane="sc" class="hidden"></div>
+   <div data-pane="bc" class="hidden"></div>
+   <div class="embedhost"></div><div class="modetag"></div>
+  </div>
+  <div class="samplestrip">
+   <div class="row"><span class="lab">✂ Sample this deck</span><span class="sampinfo lab"></span></div>
+   <div class="row" style="margin-top:6px">
+    <button class="chip" data-s="in">IN</button><button class="chip" data-s="out">OUT</button>
+    <button class="chip" data-s="b1">LAST 1 BAR</button><button class="chip" data-s="b2">2</button><button class="chip" data-s="b4">4</button>
+    <button class="chip" data-s="pad">→ PAD</button><button class="chip" data-s="slice">SLICE ×8</button><button class="chip" data-s="loop">⟳ LOOP IT</button>
+   </div>
+   <p class="srcnote">Mark a section (or grab the last bars), send it to the MPC, pitch and flip it in the pad editor, fire it from the sequencer's Your Chop lane or overdub it in the looper.</p>
+  </div>
   <div class="row" style="margin-top:9px">
-    <label class="ghost" style="display:inline-flex;align-items:center;cursor:pointer">↑ Your track<input type="file" accept="audio/*" hidden class="up"></label>
     <button class="ghost gridnudge">Grid ◀</button><button class="ghost gridnudge2">Grid ▶</button>
     <span class="lab">BPM</span><input type="number" class="bpmin" step="0.5" min="60" max="200" style="width:78px" aria-label="Deck ${d.id} BPM override">
   </div>`;
@@ -787,10 +1068,11 @@ function deckHTML(d){
  BUILTIN.forEach(t=>{const b=document.createElement("button");b.className="libbtn";
   b.innerHTML=`<span></span><small>${t.bpm} BPM</small>`;b.querySelector("span").textContent="♪ "+t.name;
   b.onclick=async()=>{ensure();b.querySelector("small").textContent="loading…";
-   try{const r=await fetch(t.file);const buf=await AC.decodeAudioData(await r.arrayBuffer());
+   try{const r=await fetch(t.file);if(!r.ok)throw new Error(r.status);const buf=await decodeAudio(await r.arrayBuffer());
     await d.loadBuffer(buf,t.name,t.bpm);b.querySelector("small").textContent=t.bpm+" BPM"}
    catch(e){b.querySelector("small").textContent="failed";toast("Couldn't load that track — check connection")}};
   lib.appendChild(b)});
+ wirePicker(d,el);
  el.querySelector(".playbtn").onclick=()=>d.toggle();
  const cue=el.querySelector(".cuebtn");let cueHeld=false,cueWas=false;
  cue.addEventListener("pointerdown",e=>{e.preventDefault();ensure();if(!d.buffer)return;
@@ -824,7 +1106,7 @@ function deckHTML(d){
  tempo.ondblclick=()=>{tempo.value=0;d.setRate(1)};
  el.querySelector(".up").onchange=async e=>{const f=e.target.files[0];if(!f)return;ensure();
   toast("Decoding "+f.name+"…");
-  try{const buf=await AC.decodeAudioData(await f.arrayBuffer());
+  try{const buf=await decodeAudio(await f.arrayBuffer());
    await d.loadBuffer(buf,f.name.replace(/\.[^.]+$/,""))}
   catch(err){toast("That file wouldn't decode — mp3/wav/m4a work best")}};
  el.querySelector(".gridnudge").onclick=()=>{d.grid-=0.01;d.drawWave()};
@@ -964,7 +1246,7 @@ function renderPadEditor(){
   for(let i=0;i<8;i++)BANKS[3].pads[i]=mkPad({name:p.name+" "+(i+1),sub:"slice "+(i+1)+"/8",buffer:bb,start:i/8,end:(i+1)/8,choke:1,color:"var(--amber)"});
   bankIx=3;selPad=0;renderBanks();renderPads();renderPadEditor();toast("Chopped into 8 choked slices — play them like an instrument")};
  el.querySelector('[data-a="up"]').onchange=async e=>{const f=e.target.files[0];if(!f)return;ensure();
-  try{const buf=await AC.decodeAudioData(await f.arrayBuffer());
+  try{const buf=await decodeAudio(await f.arrayBuffer());
    BANKS[bankIx].pads[selPad]=mkPad({name:f.name.replace(/\.[^.]+$/,"").slice(0,28),sub:"your sample",buffer:buf,color:"var(--amber)"});
    renderPads();renderPadEditor()}catch(err){toast("That file wouldn't decode")}};
  el.querySelectorAll("[data-choke]").forEach(x=>x.onclick=()=>{p.choke=+x.dataset.choke;renderPads();renderPadEditor()});
@@ -976,7 +1258,8 @@ const LANES=[
  {id:"clap",name:"Clap",synth:"clap",col:"#ffb02e"},{id:"hat",name:"Hat",synth:"hat",col:"#c6f135"},
  {id:"ohat",name:"Open hat",synth:"ohat",col:"#c6f135"},{id:"808",name:"808 · F",synth:"b808F",col:"#9d6bff"},
  {id:"chord",name:"Fm chord",synth:"chFm",col:"#22d3ee"},
- {id:"vox1",name:"Queen A",clip:"whoop",col:"#ff2e7e"},{id:"vox2",name:"Queen B",clip:"katya",col:"#22d3ee"}];
+ {id:"vox1",name:"Queen A",clip:"whoop",col:"#ff2e7e"},{id:"vox2",name:"Queen B",clip:"katya",col:"#22d3ee"},
+ {id:"chop",name:"Your chop",chop:true,col:"#ffb02e"}];
 const emptyPat=()=>LANES.map(()=>Array(16).fill(0));
 let PATTERNS=[emptyPat(),emptyPat(),emptyPat(),emptyPat()],patIx=0,seqStep=0,nextStepT=0,stepQueue=[];
 function patFrom(o){const p=emptyPat();LANES.forEach((l,i)=>{if(o[l.id])o[l.id].split("").forEach((c,j)=>p[i][j]=c==="x"?1:c==="o"?.55:0)});return p}
@@ -996,7 +1279,7 @@ function renderSeq(){
   if(l.clip){const sel=document.createElement("select");sel.setAttribute("aria-label",l.name+" clip");
    Object.keys(CLIPS).forEach(id=>{const o=document.createElement("option");o.value=id;o.textContent=l.name+": "+CLIPS[id][0]+" "+CLIPS[id][1];o.selected=id===l.clip;sel.appendChild(o)});
    sel.onchange=()=>{l.clip=sel.value;ensure();if(CLIPBUF[l.clip])playPad(mkPad({clip:l.clip}))};row.appendChild(sel)}
-  else row.innerHTML=`<div class="ln">${l.name}<small>${l.id==="808"?"rolling sub":l.id==="chord"?"supersaw":"synth"}</small></div>`;
+  else row.innerHTML=`<div class="ln">${l.name}<small>${l.id==="808"?"rolling sub":l.id==="chord"?"supersaw":l.chop?"last sampled pad":"synth"}</small></div>`;
   const steps=document.createElement("div");steps.className="steps";
   for(let s=0;s<16;s++){const b=document.createElement("button");
    b.className="step"+(s%4===0?" beat":"")+(PATTERNS[patIx][li][s]?" on":"");b.style.setProperty("--sc",l.col);
@@ -1008,7 +1291,8 @@ function renderSeq(){
   row.appendChild(steps);host.appendChild(row)});
 }
 function fireLane(l,t,vel){
- if(l.clip){if(CLIPBUF[l.clip])playPad(mkPad({clip:l.clip,choke:0}),t,vel)}
+ if(l.chop){const p=BANKS[3]&&BANKS[3].pads[lastChopIx];if(p&&p.buffer)playPad(p,t,vel)}
+ else if(l.clip){if(CLIPBUF[l.clip])playPad(mkPad({clip:l.clip,choke:0}),t,vel)}
  else if(SYNTHBUFFERS[l.synth])playPad(mkPad({synth:l.synth,choke:(l.id==="808"||l.id==="ohat")?9:0}),t,vel)}
 const LOOPER={on:false,rec:false,bars:2,start:0,nextCycle:0,events:[],quant:true};
 function loopLen(){return LOOPER.bars*4*60/S.bpm}
@@ -1047,14 +1331,44 @@ function setBPM(v){S.bpm=clamp(Math.round(v*2)/2,70,200);$("#bpmOut").textConten
 $("#bpmUp").onclick=()=>setBPM(S.bpm+1);$("#bpmDown").onclick=()=>setBPM(S.bpm-1);
 let taps=[];$("#tap").onclick=()=>{const n=performance.now();taps=taps.filter(t=>n-t<2500);taps.push(n);
  if(taps.length>2)setBPM(60000/((taps[taps.length-1]-taps[0])/(taps.length-1)))};
-let lastWav=null;
+/* Record the master, then download-or-delete. The take lives only in
+   memory: no auto-save, no upload, discarded on delete, on a new take,
+   and when the page closes. */
+let pendingRec=null;
+const mb=n=>(n/1048576).toFixed(1)+" MB";
+function discardRec(msg){pendingRec=null;recChunks=[];$("#recModal").classList.add("hidden");
+ $("#recTime").textContent="";$("#dlBtn").classList.add("hidden");if(msg)toast(msg)}
 $("#recBtn").onclick=()=>{ensure();
- if(!S.recording){recChunks=[];S.recording=true;recStart=AC.currentTime;
-  $("#recBtn").classList.add("on");$("#recBtn").textContent="■ STOP";toast("Recording the set — everything you hear")}
+ if(!S.recording){pendingRec=null;recChunks=[];S.recording=true;recStart=AC.currentTime;
+  $("#recBtn").classList.add("on");$("#recBtn").textContent="■ STOP REC";toast("● Recording the set — exactly what the room hears")}
  else{S.recording=false;$("#recBtn").classList.remove("on");$("#recBtn").textContent="● REC SET";
-  lastWav=wavBlob(recChunks,AC.sampleRate);$("#dlBtn").classList.remove("hidden");
-  toast("Set captured ("+fmt(AC.currentTime-recStart)+") — hit ↓ WAV")}};
-$("#dlBtn").onclick=()=>{if(lastWav)download(lastWav,"dj-set.wav")};
+  const dur=AC.currentTime-recStart,frames=recChunks.reduce((a,c)=>a+c[0].length,0);
+  if(!frames||dur<0.4){discardRec("That take was empty — discarded");return}
+  pendingRec={chunks:recChunks,rate:AC.sampleRate,dur,frames};recChunks=[];
+  $("#recMeta").textContent="Length  "+fmt(dur)+"   ·   WAV  "+mb(44+frames*4)+"   ·   MP3  ~"+mb(dur*192000/8)+" (192 kbps)";
+  $("#recStatus").textContent="";$("#recModal").classList.remove("hidden");
+  $("#recWav").focus()}};
+$("#dlBtn").onclick=()=>{if(pendingRec)$("#recModal").classList.remove("hidden")};
+const recName=ext=>"dj-set-"+new Date().toISOString().slice(0,16).replace(/[:T]/g,"-")+"."+ext;
+$("#recWav").onclick=()=>{if(!pendingRec)return;
+ download(wavBlob(pendingRec.chunks,pendingRec.rate),recName("wav"));
+ discardRec("Set downloaded as WAV — copy in memory deleted")};
+$("#recDelete").onclick=()=>discardRec("Recording deleted. Nothing saved.");
+$("#recMp3").onclick=async()=>{if(!pendingRec)return;
+ const st=$("#recStatus");st.textContent="Loading MP3 encoder…";
+ try{
+  if(!window.lamejs)await new Promise((res,rej)=>{const sc=document.createElement("script");
+   sc.src="https://cdnjs.cloudflare.com/ajax/libs/lamejs/1.2.1/lame.min.js";
+   sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});
+  st.textContent="Encoding MP3 — long sets take a moment…";
+  await new Promise(r=>setTimeout(r,30));
+  const {chunks,rate}=pendingRec,enc=new lamejs.Mp3Encoder(2,rate,192),parts=[];
+  const i16=a=>{const o=new Int16Array(a.length);for(let i=0;i<a.length;i++)o[i]=clamp(a[i],-1,1)*32767;return o};
+  for(const c of chunks){const b=enc.encodeBuffer(i16(c[0]),i16(c[1]));if(b.length)parts.push(new Uint8Array(b))}
+  const end=enc.flush();if(end.length)parts.push(new Uint8Array(end));
+  download(new Blob(parts,{type:"audio/mpeg"}),recName("mp3"));
+  discardRec("Set downloaded as MP3 — copy in memory deleted");
+ }catch(e){st.textContent="MP3 encoder wouldn't load (connection?) — WAV still works, and the take is still here."}};
 
 /* ================= CREATE: mic / looper / synth / keys / uploads ================= */
 function card(host,title,sub){const d=document.createElement("div");d.className="panel fxcard";
@@ -1078,7 +1392,7 @@ function card(host,title,sub){const d=document.createElement("div");d.className=
    mon=AC.createGain();mon.gain.value=monOn?.8:0;src.connect(mon);mon.connect(bus);
    const chunks=[];mr=new MediaRecorder(stream);mr.ondataavailable=x=>chunks.push(x.data);
    mr.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());e.target.textContent="● Record mic";e.target.classList.remove("on");
-    try{const buf=await AC.decodeAudioData(await new Blob(chunks).arrayBuffer());
+    try{const buf=await decodeAudio(await new Blob(chunks).arrayBuffer());
      assignToYours(buf,"Mic take","recorded just now");st.textContent="Take saved to MPC → Yours. Chop it, pitch it, drop it on the one.";showTab("mpc")}
     catch(err){st.textContent="Recording wouldn't decode on this browser.";st.classList.add("err")}};
    mr.start();e.target.textContent="■ Stop + save to pad";st.textContent="Recording… say the thing.";
@@ -1144,7 +1458,7 @@ function card(host,title,sub){const d=document.createElement("div");d.className=
   <div class="row" style="margin-top:10px"><button class="ghost" id="chopA">Chop Deck A @ playhead ×8</button>
   <button class="ghost" id="chopB">Chop Deck B ×8</button></div><p class="status" id="upStatus"></p>`;
  async function addFiles(files){ensure();for(const f of files){try{
-   const buf=await AC.decodeAudioData(await f.arrayBuffer());
+   const buf=await decodeAudio(await f.arrayBuffer());
    assignToYours(buf,f.name.replace(/\.[^.]+$/,""),"your sample")}catch(e){$("#upStatus").textContent=f.name+" wouldn't decode."}}
   showTab("mpc")}
  b.querySelector("#upMany").onchange=e=>addFiles([...e.target.files]);
@@ -1214,8 +1528,8 @@ function card(host,title,sub){const d=document.createElement("div");d.className=
   toast("FX clean — knobs reset next time you touch them")};
  b=card(host,"Record the set","Post-limiter capture: the WAV is exactly what the room heard, scratches, stutters and all. No upload, straight to your device.");
  b.innerHTML=`<div class="row"><button class="primary" onclick="document.querySelector('#recBtn').click()">● Start / stop recording</button>
-  <button class="ghost" onclick="document.querySelector('#dlBtn').click()">↓ Download WAV</button></div>
-  <p class="note" style="margin-top:8px">Long sets make big WAVs (about 10 MB a minute). That's the price of uncompressed.</p>`;
+  </div>
+  <p class="note" style="margin-top:8px">Stop and you choose: download WAV (about 10 MB a minute) or MP3, or delete it. Nothing is auto-saved or kept for next session.</p>`;
 })();
 
 /* ================= SESSION / TABS / KEYS / FRAME ================= */
@@ -1259,7 +1573,7 @@ function frame(){
  requestAnimationFrame(frame);if(!AC)return;frameN++;
  $("#masterMeter").style.width=clamp(level(masterAn)*115,0,100)+"%";
  $$(".chmeter").forEach(m=>m.style.width=clamp(level(decks[+m.dataset.i].an)*115,0,100)+"%");
- if(S.recording)$("#recTime").textContent="● "+fmt(AC.currentTime-recStart);
+ if(S.recording){const rd=AC.currentTime-recStart;$("#recTime").textContent="● REC "+fmt(rd)+" · "+mb(rd*AC.sampleRate*4)}
  decks.forEach(d=>{if(!d.el)return;
   const disc=d.el.querySelector(".disc");
   if(disc)disc.style.transform=`rotate(${(d.pos()/1.8*360)%360}deg)`;
