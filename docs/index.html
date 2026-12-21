@@ -208,6 +208,46 @@ kbd{font-family:var(--mono);font-size:10px;background:#22222f;border:1px solid v
 .reccard .row{flex-wrap:wrap;margin-top:14px}
 .tbtn.rec.on{background:var(--red);color:#fff;animation:recpulse 1.2s infinite}
 @keyframes recpulse{50%{opacity:.55}}
+
+/* ---- freestyle live rig ---- */
+.perf{margin-top:12px;border-top:1px solid var(--edge);padding-top:10px}
+.perf .row{margin-top:7px}
+.stems{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:7px}
+.stemcell{min-width:0}.stemcell input[type=range]{width:100%;height:26px}
+.stem{width:100%;min-height:52px;border-radius:11px;border:1px solid #45455e;background:linear-gradient(180deg,#2b2b3d,#17171f);font-weight:900;font-size:11px;letter-spacing:.04em;padding:6px 2px}
+.stem small{display:block;font-family:var(--mono);font-weight:400;font-size:8.5px;color:var(--faint);letter-spacing:.02em}
+.stem[data-stem=vocal]{box-shadow:inset 0 3px 0 var(--amber)}.stem[data-stem=drums]{box-shadow:inset 0 3px 0 var(--acid)}
+.stem[data-stem=bass]{box-shadow:inset 0 3px 0 var(--violet)}.stem[data-stem=other]{box-shadow:inset 0 3px 0 var(--cyan)}
+.stem.off{opacity:.38;text-decoration:line-through}
+.bigstem{flex:1;min-height:46px;border-radius:11px;font-weight:900;letter-spacing:.05em;font-size:12px;border:1px solid var(--edge);background:#20202c}
+.bigstem.aca{background:var(--amber);color:#1a1000;border-color:var(--amber)}
+.bigstem.inst{background:#26263a;color:var(--cyan)}
+.bigstem.on{outline:2px solid #fff;outline-offset:1px}
+.pchip{background:#20202c;border:1px solid var(--edge);border-radius:9px;padding:8px 9px;font-family:var(--mono);font-size:10.5px;font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none}
+.pchip.on{background:var(--acid);color:#10140a;border-color:var(--acid)}
+.pchip:active{background:var(--violet);color:#fff}
+.pchip.danger{color:#ff8a80}.pchip.pending{background:var(--amber);color:#1a1000}
+.keyval{font-family:var(--mono);font-size:13px;font-weight:700;min-width:52px;text-align:center}
+.enginestatus{font-family:var(--mono);font-size:10.5px;color:var(--acid);min-height:15px;margin:7px 0 0;line-height:1.5}
+.scenes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.scene{min-height:86px;border-radius:14px;border:1px solid #45455e;text-align:left;padding:11px;background:linear-gradient(160deg,#26263a,#14141e 72%);position:relative}
+.scene b{font-size:16px;letter-spacing:.05em}.scene small{display:block;color:var(--dim);font-family:var(--mono);font-size:9.5px;margin-top:4px;line-height:1.5}
+.scene.on{outline:2px solid var(--acid);background:linear-gradient(160deg,#33400f,#171a10)}
+.scene.pending{outline:2px dashed var(--amber)}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.slot{border:1px solid var(--edge);border-radius:13px;padding:9px;background:#101018;min-width:0}
+.slot button{width:100%;min-height:54px;border-radius:10px;border:1px solid #3a3a52;background:#1b1b28;font-weight:800;font-size:11.5px;padding:6px;overflow:hidden}
+.slot.on button{background:var(--acid);color:#10140a}
+.slot input[type=range]{width:100%;height:26px}.slot .lab{display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.slicepads{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+.slicepad{min-height:76px;border-radius:12px;border:1px solid #3a3a52;background:linear-gradient(160deg,#2a2138,#15151f);font-family:var(--mono);font-weight:700;touch-action:none;user-select:none;-webkit-user-select:none}
+.slicepad:active,.slicepad.hit{background:var(--violet);color:#fff}
+.livegrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.chainbox{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.chainnode{border:1px solid #45455e;border-radius:11px;padding:9px 12px;font-family:var(--mono);font-size:11px;font-weight:700;background:#1c1c2a}
+.chainnode.byp{opacity:.4;text-decoration:line-through}
+@media(max-width:900px){.livegrid{grid-template-columns:1fr}.scenes,.slots{grid-template-columns:repeat(2,1fr)}.slicepads{grid-template-columns:repeat(4,1fr)}}
+@media(max-width:720px){.tabs{grid-template-columns:repeat(3,1fr)}.stem{font-size:9.5px;min-height:50px}.stem small{font-size:7.5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -225,13 +265,14 @@ kbd{font-family:var(--mono);font-size:10px;background:#22222f;border:1px solid v
     <div><div class="lab">Master</div><div class="meter"><i id="masterMeter"></i></div></div>
     <input type="range" id="masterVol" min="0" max="1.25" step="0.01" value="0.9" style="width:110px" aria-label="Master volume">
     <div class="spacer"></div>
-    <span class="time" id="recTime"></span>
+    <button class="tbtn" id="quantBtn" title="Global quantize">Q 1 BAR</button><button class="tbtn" id="panicBtn" style="color:#ff8a80">PANIC</button><span class="time" id="recTime"></span>
     <button class="tbtn rec" id="recBtn">● REC SET</button>
     <button class="tbtn hidden" id="dlBtn">↓ WAV</button>
   </div>
 
   <nav class="tabs" id="tabs">
     <button class="tab on" data-tab="decks">DECKS<small>mix · scratch · sync</small></button>
+    <button class="tab" data-tab="live">LIVE<small>scenes · freeze · MIDI</small></button>
     <button class="tab" data-tab="mpc">MPC<small>the queens · drums</small></button>
     <button class="tab" data-tab="beat">BEAT<small>step sequencer</small></button>
     <button class="tab" data-tab="create">CREATE<small>mic · synth · loops</small></button>
@@ -243,6 +284,7 @@ kbd{font-family:var(--mono);font-size:10px;background:#22222f;border:1px solid v
     <p class="note" style="margin:12px 4px 0"><b style="color:var(--dim)">Headphone cue, honestly:</b> a browser gets one stereo output, so there's no true second headphone bus like a club mixer. <b style="color:var(--amber)">PFL</b> does split-cue instead — the cued deck goes to your <b>left ear only</b>, bypassing the crossfader, while the room keeps hearing the mix. On phone speakers it just sounds like both tracks; plug in headphones and it's a real pre-listen. Drag the vinyl to scratch, throw it to spin back. Your uploaded tracks never leave this device.</p>
   </section>
 
+  <section id="tab-live" class="hidden"></section>
   <section id="tab-mpc" class="hidden">
     <div class="mpcgrid">
       <div class="panel">
@@ -306,7 +348,7 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 const fmt=t=>{if(!isFinite(t)||t<0)t=0;const m=Math.floor(t/60),s=Math.floor(t%60);return m+":"+String(s).padStart(2,"0")};
 let toastT;function toast(m){const e=$("#toast");e.textContent=m;e.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("show"),2600)}
-const S={ctx:null,bpm:140,tab:"decks",fullLevel:false,noteRepeat:0,swing:0.12,seqOn:false,recording:false,xfade:0.5,xcurve:0.5};
+const S={ctx:null,bpm:140,tab:"decks",fullLevel:false,noteRepeat:0,swing:0.12,seqOn:false,recording:false,xfade:0.5,xcurve:0.5,quantize:"bar"};
 
 /* ================= AUDIO CORE =================
    bus (decks+pads+seq) -> crush -> drive -> master -> limiter -> out
@@ -763,7 +805,7 @@ class Deck{
  constructor(ix){this.ix=ix;this.id=ix?"B":"A";this.buffer=null;this.name="";this.playing=false;
   this.offset=0;this.startedAt=0;this.rate=1;this.bpm=0;this.grid=0;this.key="—";this.cue=0;
   this.hot=[null,null,null,null];this.loopBeats=0;this.loopStart=0;this.src=null;this.pfl=false;
-  this.eq={hi:0,mid:0,lo:0};this.filt=0;this.gainV=1;this.chanV=0.9;this.peaks=null;this.scratching=false;this.synced=false}
+  this.eq={hi:0,mid:0,lo:0};this.filt=0;this.gainV=1;this.chanV=0.9;this.peaks=null;this.scratching=false;this.synced=false;this.stems={vocal:1,drums:1,bass:1,other:1};this.keyLock=true;this.keyShift=0;this.slip=false;this.slipAnchor=null;this.procBuf=null;this.procSemi=null;this.procCache={};this.autoGainOn=true;this.autoDb=0;this.bar0=null;this.fxMode="filter";this.fxAmt=0;this.tails=[]}
  buildNodes(){
   if(this.in)return;
   this.in=AC.createGain();
@@ -773,8 +815,10 @@ class Deck{
   this.sweep=AC.createBiquadFilter();this.sweep.type="lowpass";this.sweep.frequency.value=20000;this.sweep.Q.value=0.8;
   this.trim=AC.createGain();this.chan=AC.createGain();this.chan.gain.value=this.chanV;
   this.xg=AC.createGain();this.an=AC.createAnalyser();this.an.fftSize=512;
-  this.in.connect(this.lo);this.lo.connect(this.mid);this.mid.connect(this.hi);this.hi.connect(this.sweep);
-  this.sweep.connect(this.trim);this.trim.connect(this.chan);this.chan.connect(this.an);this.an.connect(this.xg);this.xg.connect(bus);
+  wireStems(this);                       // spectral stems + colour FX insert
+  this.fxSum.connect(this.lo);this.lo.connect(this.mid);this.mid.connect(this.hi);this.hi.connect(this.sweep);
+  this.ag=AC.createGain();this.duck=AC.createGain();
+  this.sweep.connect(this.ag);this.ag.connect(this.duck);this.duck.connect(this.trim);this.trim.connect(this.chan);this.chan.connect(this.an);this.an.connect(this.xg);this.xg.connect(bus);
   // split-cue: left ear, bypasses crossfader
   this.cueG=AC.createGain();this.cueG.gain.value=0;
   this.cuePan=AC.createStereoPanner?AC.createStereoPanner():null;
@@ -794,7 +838,7 @@ class Deck{
  stopSrc(){if(this.src){try{this.src.onended=null;this.src.stop()}catch(e){}this.src=null}}
  startSrc(at){
   this.stopSrc(); if(!this.buffer)return;
-  const s=AC.createBufferSource();s.buffer=this.buffer;s.playbackRate.value=this.rate;
+  const s=AC.createBufferSource();s.buffer=this.procBuf||this.buffer;s.playbackRate.value=this.rate;
   if(this.loopBeats&&this.bpm){s.loop=true;s.loopStart=this.loopStart;
    s.loopEnd=Math.min(this.buffer.duration,this.loopStart+60/this.bpm*this.loopBeats)}
   s.connect(this.in);this.src=s;
@@ -811,7 +855,7 @@ class Deck{
  setRate(r){const p=this.pos();this.rate=r;
   if(this.src&&this.playing){this.offset=p;this.startedAt=AC.currentTime;
    this.src.playbackRate.setTargetAtTime(r,AC.currentTime,0.02)}
-  this.ui()}
+  this.ui();schedulePitch(this)}
  effBPM(){return this.bpm?this.bpm*this.rate:0}
  beatLen(){return this.bpm?60/this.bpm:0.5}
  nearestBeat(t){const bl=this.beatLen();return this.grid+Math.round((t-this.grid)/bl)*bl}
@@ -833,15 +877,19 @@ class Deck{
   toast(`Deck ${this.id} synced — ${this.effBPM().toFixed(1)} BPM, grid locked`); this.ui();
  }
  setLoop(beats){
+  const cur=this.buffer?this.pos():0,was=this.loopBeats;
+  if(beats&&!was&&this.playing)this.slipAnchor={pos:cur,at:AC.currentTime};
   this.loopBeats=beats;
-  if(beats){this.loopStart=clamp(this.nearestBeat(this.pos()),0,this.buffer?this.buffer.duration:0);
+  if(beats){this.loopStart=clamp(this.nearestBeat(cur),0,this.buffer?this.buffer.duration:0);
    if(this.playing)this.startSrc(this.loopStart); else this.offset=this.loopStart}
-  else if(this.playing)this.startSrc(this.pos());
+  else if(this.playing){let p=cur;
+   if(was&&this.slip&&this.slipAnchor){p=clamp(this.slipAnchor.pos+(AC.currentTime-this.slipAnchor.at)*this.rate,0,this.buffer.duration-0.05);this.slipAnchor=null}
+   this.startSrc(p)}
   this.ui();
  }
  async loadBuffer(buf,name,knownBPM,knownGrid,knownKey){
   this.stopSrc();this.playing=false;this.buffer=buf;this.name=name;this.offset=0;this.cue=0;
-  this.hot=[null,null,null,null];this.loopBeats=0;this.rate=1;this.synced=false;
+  this.hot=[null,null,null,null];this.loopBeats=0;this.rate=1;this.synced=false;this.procBuf=null;this.procSemi=null;this.procCache={};this.keyShift=0;this.bar0=null;this.slipAnchor=null;this.stems={vocal:1,drums:1,bass:1,other:1};if(this.duck)this.duck.gain.value=1;applyStems(this);
   if(this.tempoEl)this.tempoEl.value=0;
   this.peaks=peaksOf(buf);this.bpm=0;this.key="…";this.ui();this.drawWave();
   const saved=SESSION_CUES[name];
@@ -851,6 +899,7 @@ class Deck{
    else{const a=detectBPMCache(buf);
    this.bpm=knownBPM||a.bpm; this.grid=a.grid%(60/this.bpm);
    try{this.key=detectKey(buf)}catch(e){this.key="—"}}
+   this.bar0=this.grid;analyzeLoudness(this);refreshPerf(this);
    this.ui();this.drawWave();
    toast(`Deck ${this.id}: ${this.bpm} BPM · ${this.key}${CAMELOT[this.key]?" ("+CAMELOT[this.key]+")":""} · grid set`);
   },30);
@@ -877,13 +926,14 @@ class Deck{
   if(!W)return;
   if(cv.width!==W*dpr){cv.width=W*dpr;cv.height=H*dpr}
   const g=cv.getContext("2d");g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,W,H);
-  const col=this.ix?"#22d3ee":"#ff2e7e";
+  const col=stemColor(this)||(this.ix?"#22d3ee":"#ff2e7e");
   if(!this.peaks){g.fillStyle="#3a3a4c";g.font="11px 'IBM Plex Mono'";g.textAlign="center";
    g.fillText("— no track —",W/2,H/2+4);return}
   const dur=this.buffer.duration, p=this.pos(), n=this.peaks.length;
   // beatgrid
-  if(this.bpm){const bl=60/this.bpm;let k=0;
-   for(let t=this.grid;t<dur;t+=bl,k++){const x=t/dur*W;
+  if(this.bpm){const bl=60/this.bpm,anchor=this.bar0!=null?this.bar0:this.grid;
+   let k=Math.floor((0-anchor)/bl);
+   for(let t=anchor+k*bl;t<dur;t+=bl,k++){if(t<0)continue;const x=t/dur*W;
     g.strokeStyle=k%4===0?"rgba(255,255,255,.34)":"rgba(255,255,255,.10)";
     g.beginPath();g.moveTo(x,k%4===0?0:H*0.18);g.lineTo(x,k%4===0?H:H*0.82);g.stroke()}}
   if(this.loopBeats&&this.bpm){const a=this.loopStart/dur*W,b=(this.loopStart+60/this.bpm*this.loopBeats)/dur*W;
@@ -1088,6 +1138,7 @@ function deckHTML(d){
     <div class="knobs eqknobs"></div>
    </div>
   </div>
+  <div class="perf"></div>
   <div class="picker">
    <div class="picktabs" role="tablist" aria-label="Deck ${d.id} track source">
     <button data-pick="sc" class="on">SOUNDCLOUD</button><button data-pick="bc">BANDCAMP</button><button data-pick="upload">UPLOAD</button><button data-pick="my">DEMOS</button></div>
@@ -1138,7 +1189,8 @@ function deckHTML(d){
   if(d.cueG)d.cueG.gain.setTargetAtTime(d.pfl?0.95:0,AC.currentTime,0.02);
   toast(d.pfl?`Deck ${d.id} in your left ear only (split cue)`:`Deck ${d.id} cue off`)};
  el.querySelectorAll("[data-loop]").forEach(b=>b.onclick=()=>{ensure();if(!d.buffer)return toast("Load a track first");
-  d.setLoop(+b.dataset.loop)});
+  const n=+b.dataset.loop;
+  if(!n)d.setLoop(0); else qDo("loop"+d.id,d,()=>d.setLoop(n),"Deck "+d.id+" loop "+n)});
  el.querySelectorAll("[data-nudge]").forEach(b=>{
   let hold;const dir=+b.dataset.nudge;
   b.addEventListener("pointerdown",e=>{e.preventDefault();ensure();if(!d.src)return;
@@ -1151,7 +1203,8 @@ function deckHTML(d){
    timer=setTimeout(()=>{long=true;d.hot[i]=null;d.ui();d.drawWave();toast("Hot cue "+(i+1)+" cleared")},550)});
   h.addEventListener("pointerup",()=>{clearTimeout(timer);if(long||!d.buffer)return;
    if(d.hot[i]==null){d.hot[i]=d.bpm?d.nearestBeat(d.pos()):d.pos();toast("Hot "+(i+1)+" → "+fmt(d.hot[i])+" (on the grid)")}
-   else{d.seek(d.hot[i]);if(!d.playing)d.play()}
+   else if(d.playing)qDo("hot"+d.id+i,d,()=>{d.seek(d.hot[i])},"Hot "+(i+1),"beat");
+   else{d.seek(d.hot[i]);d.play()}
    d.ui();d.drawWave()})});
  const tempo=el.querySelector(".tempo input");d.tempoEl=tempo;
  tempo.oninput=()=>{d.synced=false;d.setRate(1+ +tempo.value/100)};
@@ -1188,7 +1241,8 @@ function deckHTML(d){
   return Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))};
  pl.addEventListener("pointerdown",e=>{e.preventDefault();ensure();if(!d.buffer)return;
   pl.setPointerCapture(e.pointerId);ang0=angle(e);pos0=d.pos();lastP=pos0;lastT=performance.now();
-  wasPlaying=d.playing;d.scratching=true;d.offset=pos0;d.stopSrc()});
+  wasPlaying=d.playing;d.scratching=true;d.offset=pos0;
+  if(d.slip&&wasPlaying)d.slipAnchor={pos:pos0,at:AC.currentTime};d.stopSrc()});
  pl.addEventListener("pointermove",e=>{if(ang0===null||!d.scratching)return;
   let da=angle(e)-ang0; while(da>Math.PI)da-=2*Math.PI; while(da<-Math.PI)da+=2*Math.PI;
   ang0=angle(e);
@@ -1206,8 +1260,11 @@ function deckHTML(d){
    }}
   d.drawWave()});
  const jogUp=()=>{if(!d.scratching)return;d.scratching=false;ang0=null;
-  if(wasPlaying){d.playing=true;d.startSrc(d.offset)} d.ui()};
+  if(wasPlaying){d.playing=true;
+   if(d.slip&&d.slipAnchor){d.offset=clamp(d.slipAnchor.pos+(AC.currentTime-d.slipAnchor.at)*d.rate,0,d.buffer.duration-0.05);d.slipAnchor=null}
+   d.startSrc(d.offset)} d.ui()};
  pl.addEventListener("pointerup",jogUp);pl.addEventListener("pointercancel",jogUp);
+ wirePerf(d,el);
  return el;
 }
 function mixerHTML(){
@@ -1588,7 +1645,7 @@ function card(host,title,sub){const d=document.createElement("div");d.className=
 $("#saveSession").onclick=()=>{
  decks.forEach(d=>{if(d.name)SESSION_CUES[d.name]={hot:d.hot,cue:d.cue}});
  const data={bpm:S.bpm,swing:S.swing,patterns:PATTERNS,patIx,fx:FX,cues:SESSION_CUES,
-  lanes:LANES.map(l=>l.clip||null),
+  lanes:LANES.map(l=>l.clip||null),live:liveState(),
   pads:BANKS.map(bk=>bk.pads.map(p=>({pitch:p.pitch,vol:p.vol,choke:p.choke,filter:p.filter,decay:p.decay,start:p.start,end:p.end,reverse:p.reverse})))};
  download(new Blob([JSON.stringify(data,null,1)],{type:"application/json"}),"dj-session.json");toast("Session saved")};
 $("#loadSession").onchange=async e=>{const f=e.target.files[0];if(!f)return;
@@ -1597,11 +1654,11 @@ $("#loadSession").onchange=async e=>{const f=e.target.files[0];if(!f)return;
   (d.lanes||[]).forEach((c,i)=>{if(c&&LANES[i])LANES[i].clip=c});
   (d.pads||[]).forEach((bk,bi)=>bk.forEach((p,pi)=>{if(BANKS[bi]&&BANKS[bi].pads[pi])Object.assign(BANKS[bi].pads[pi],p)}));
   decks.forEach(dk=>{const s=SESSION_CUES[dk.name];if(s){dk.hot=s.hot;dk.cue=s.cue;dk.ui();dk.drawWave()}});
-  renderSeq();renderPads();renderPadEditor();toast("Session back — cues snap in when tracks load")}
+  if(d.live)restoreLive(d.live);renderSeq();renderPads();renderPadEditor();toast("Session back — cues snap in when tracks load")}
  catch(err){toast("That wasn't a session file")}};
 function showTab(t){S.tab=t;
  $$("#tabs .tab").forEach(x=>x.classList.toggle("on",x.dataset.tab===t));
- ["decks","mpc","beat","create","fx"].forEach(x=>$("#tab-"+x).classList.toggle("hidden",x!==t));
+ ["decks","live","mpc","beat","create","fx"].forEach(x=>$("#tab-"+x).classList.toggle("hidden",x!==t));
  if(t==="decks")decks.forEach(d=>d.drawWave()); if(t==="mpc")renderPadEditor();
  if(innerWidth>=1100){$("#tab-"+t).scrollIntoView({behavior:"smooth"})}else window.scrollTo({top:0,behavior:"smooth"})}
 $$("#tabs .tab").forEach(x=>x.onclick=()=>showTab(x.dataset.tab));
@@ -1635,6 +1692,1026 @@ function frame(){
  while(stepQueue.length&&stepQueue[0].t<=AC.currentTime)shownStep=stepQueue.shift().s;
  if(frameN%2===0)$$("#lanes .step").forEach(el=>el.classList.toggle("now",S.seqOn&&+el.dataset.s===shownStep));
 }
+/* ================= FREESTYLE LIVE RIG =================
+   Roadmap 2+3, live-first: spectral stems, WSOLA key lock / key shift,
+   beatgrid correction, loudness auto-gain, quantized launches, slip,
+   freeze slicer, capture-to-pad/slot, scene launch (legato, no timeline),
+   stem-FX transitions, one-knob colour FX, FX chain order, quick
+   automation (bass-swap blend + LFO), pitch-play, Web MIDI with presets.
+   Deliberately NOT here: timeline arrangement, deep automation drawing,
+   piano-roll editing — they slow a freestyle set. */
+const STEMS=["vocal","drums","bass","other"];
+const STEMMETA={vocal:["VOCAL","center · mid"],drums:["DRUMS","hats · snare top"],
+ bass:["BASS","under 180 Hz"],other:["MELODY","wide · sides"]};
+
+/* ---- global quantize: launches land on the grid; tap again = now ---- */
+const pendingQ={};
+function refDeck(){return decks.find(d=>d.playing&&d.bpm)||decks.find(d=>d.bpm)||decks[0]}
+function quantDelay(d,unit){
+ if(!AC||unit==="off")return 0;
+ if(d&&d.playing&&d.bpm){
+  const beat=60/d.bpm,len=unit==="beat"?beat:unit==="4bar"?beat*16:beat*4;
+  const anchor=d.bar0!=null?d.bar0:d.grid;
+  const ph=((d.pos()-anchor)%len+len)%len;let wait=(len-ph)%len;
+  return wait<0.045?0:wait/d.rate;
+ }
+ if(S.seqOn){const stepDur=60/S.bpm/4,per=unit==="beat"?4:unit==="4bar"?64:16;
+  const into=((seqStep-1)%per+per)%per;
+  return Math.max(0,nextStepT-AC.currentTime+(per-1-into)*stepDur)}
+ return 0;
+}
+function qDo(key,d,fn,label,unit){
+ unit=unit||S.quantize;
+ if(unit==="off"||!AC){fn();return}
+ if(pendingQ[key]){clearTimeout(pendingQ[key]);delete pendingQ[key];fn();toast(label+" — now");return}
+ const wait=quantDelay(d,unit);
+ if(wait<0.05){fn();return}
+ toast("◷ "+label+" on the "+(unit==="beat"?"beat":"bar")+" ("+wait.toFixed(1)+"s) · tap again = now");
+ pendingQ[key]=setTimeout(()=>{delete pendingQ[key];fn()},wait*1000);
+}
+const QMODES=[["bar","Q 1 BAR"],["beat","Q BEAT"],["4bar","Q 4 BARS"],["off","Q OFF"]];
+$("#quantBtn").onclick=e=>{const i=QMODES.findIndex(q=>q[0]===S.quantize);
+ const n=QMODES[(i+1)%QMODES.length];S.quantize=n[0];e.target.textContent=n[1];
+ toast(n[0]==="off"?"Quantize off — everything instant":"Loops, stems and scenes land on the "+n[1].slice(2).toLowerCase()+". Pads always instant.")};
+
+/* ---- spectral stems: filterbank + mid/side, honest bands ----
+   All stems up = dry signal untouched. Touch one and the deck crossfades
+   to the filterbank: bass = mono low, vocal = center mid (where lead
+   vocals live), melody = stereo sides, drums = top end. Not AI stems —
+   center-panned instruments ride with the vocal, wide vocals leak. */
+function buildStemGraph(ctx){
+ const input=ctx.createGain();input.channelCount=2;input.channelCountMode="explicit";
+ const out=ctx.createChannelMerger(2);
+ const split=ctx.createChannelSplitter(2);input.connect(split);
+ const g=v=>{const n=ctx.createGain();n.gain.value=v;return n};
+ const filt=(type,f)=>{const n=ctx.createBiquadFilter();n.type=type;n.frequency.value=f;n.Q.value=0.71;return n};
+ const mid=ctx.createGain(),side=ctx.createGain();
+ const l1=g(.5),r1=g(.5),l2=g(.5),r2=g(-.5);
+ split.connect(l1,0);split.connect(r1,1);l1.connect(mid);r1.connect(mid);
+ split.connect(l2,0);split.connect(r2,1);l2.connect(side);r2.connect(side);
+ const gains={};STEMS.forEach(k=>gains[k]=ctx.createGain());
+ const chain=(src,nodes,dst)=>{let n=src;nodes.forEach(x=>{n.connect(x);n=x});n.connect(dst);return n};
+ const mono=n=>{n.connect(out,0,0);n.connect(out,0,1)};
+ mono(chain(mid,[filt("lowpass",180),filt("lowpass",180)],gains.bass));          // BASS
+ mono(chain(mid,[filt("highpass",180),filt("lowpass",4000)],gains.vocal));       // VOCAL (center)
+ const oth=chain(side,[filt("highpass",180),filt("lowpass",4000)],gains.other);  // MELODY (sides)
+ const op=g(1),on=g(-1);oth.connect(op);oth.connect(on);op.connect(out,0,0);on.connect(out,0,1);
+ const top=chain(input,[filt("highpass",4000)],gains.drums);                      // DRUMS (top)
+ const ts=ctx.createChannelSplitter(2);top.connect(ts);ts.connect(out,0,0);ts.connect(out,1,1);
+ return {input,output:out,gains};
+}
+function wireStems(d){
+ const graph=buildStemGraph(AC);
+ d.stemGains=graph.gains;
+ d.dryG=AC.createGain();d.stemSum=AC.createGain();d.stemSum.gain.value=0;
+ d.postStem=AC.createGain();
+ d.in.connect(d.dryG);d.dryG.connect(d.postStem);
+ d.in.connect(graph.input);graph.output.connect(d.stemSum);d.stemSum.connect(d.postStem);
+ /* colour FX insert: dry/crush paths -> colour lowpass -> EQ, plus noise + echo send */
+ d.fxDry=AC.createGain();d.crushWet=AC.createGain();d.crushWet.gain.value=0;
+ d.deckCrush=AC.createWaveShaper();d.deckCrush.curve=crushCurve(0);
+ d.colorLP=AC.createBiquadFilter();d.colorLP.type="lowpass";d.colorLP.frequency.value=20000;
+ d.fxSum=AC.createGain();
+ d.postStem.connect(d.fxDry);d.fxDry.connect(d.colorLP);
+ d.postStem.connect(d.deckCrush);d.deckCrush.connect(d.crushWet);d.crushWet.connect(d.colorLP);
+ d.colorLP.connect(d.fxSum);
+ d.echoSend=AC.createGain();d.echoSend.gain.value=0;
+ d.postStem.connect(d.echoSend);if(dlyIn)d.echoSend.connect(dlyIn);
+ const nb=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate),nd=nb.getChannelData(0);
+ for(let i=0;i<nd.length;i++)nd[i]=Math.random()*2-1;
+ const ns=AC.createBufferSource();ns.buffer=nb;ns.loop=true;
+ d.noiseHP=AC.createBiquadFilter();d.noiseHP.type="highpass";d.noiseHP.frequency.value=800;
+ d.noiseG=AC.createGain();d.noiseG.gain.value=0;
+ ns.connect(d.noiseHP);d.noiseHP.connect(d.noiseG);d.noiseG.connect(d.fxSum);ns.start();
+}
+function applyStems(d){
+ if(!AC||!d.stemGains)return;
+ const all=STEMS.every(k=>Math.abs(d.stems[k]-1)<0.01),t=AC.currentTime;
+ d.dryG.gain.setTargetAtTime(all?1:0,t,0.015);
+ d.stemSum.gain.setTargetAtTime(all?0:1.12,t,0.015);
+ STEMS.forEach(k=>d.stemGains[k].gain.setTargetAtTime(d.stems[k],t,0.015));
+ refreshPerf(d);d.drawWave();
+}
+function stemColor(d){
+ if(!d.stems)return null;
+ const s=d.stems;
+ if(s.vocal>0.1&&s.drums<0.1&&s.bass<0.1&&s.other<0.1)return "#ffb02e";
+ if(s.vocal<0.1&&STEMS.slice(1).some(k=>s[k]>0.1))return "#22d3ee";
+ if(STEMS.some(k=>s[k]<0.9))return "#9d6bff";
+ return null;
+}
+function setStems(d,obj,label,quant=true){
+ const go=()=>{Object.assign(d.stems,obj);applyStems(d);if(label)toast(label)};
+ if(quant&&d.playing)qDo("stems"+d.id+label,d,go,label||("Deck "+d.id+" stems"));
+ else go();
+}
+
+/* ---- loudness auto-gain: gated RMS to a club target, peak-safe ---- */
+function analyzeLoudness(d){
+ if(!d.buffer)return;
+ const data=monoData(d.buffer),r=d.buffer.sampleRate,block=Math.floor(r*0.4);
+ const rms=[];let peak=0;
+ for(let i=0;i+block<=data.length;i+=block){let e=0;
+  for(let j=i;j<i+block;j+=4){e+=data[j]*data[j];peak=Math.max(peak,Math.abs(data[j]))}
+  rms.push(Math.sqrt(e/(block/4)))}
+ rms.sort((a,b)=>b-a);
+ const loud=rms.slice(0,Math.max(1,Math.floor(rms.length*0.35)));
+ const level=Math.sqrt(loud.reduce((a,v)=>a+v*v,0)/loud.length)||0.15;
+ let gain=clamp(0.19/level,0.45,2.4);
+ if(peak*gain>1.12)gain=1.12/Math.max(peak,0.01);       // limiter catches the rest
+ d.autoGainV=gain;d.autoDb=20*Math.log10(gain);
+ if(d.ag)d.ag.gain.setTargetAtTime(d.autoGainOn?gain:1,AC.currentTime,0.05);
+}
+
+/* ---- WSOLA time-stretch / pitch shift (no chipmunk) ----
+   Key lock pre-shifts the buffer by the inverse of the tempo change, so
+   the deck still plays at performance rate — position, loops, grid and
+   scratch math never change. Rendered in yielding chunks: the set keeps
+   playing, the locked buffer swaps in when ready. */
+async function wsolaStretch(chans,mono,ratio,onP){
+ const N=2048,Hs=512,inLen=chans[0].length,outLen=Math.max(N,Math.floor(inLen*ratio));
+ const win=new Float32Array(N);for(let i=0;i<N;i++)win[i]=0.5-0.5*Math.cos(2*Math.PI*i/N);
+ const out=chans.map(()=>new Float32Array(outLen+N)),norm=new Float32Array(outLen+N);
+ let prev=null,frames=0;
+ for(let o=0;o<outLen;o+=Hs){
+  const ideal=Math.round(o/ratio);let pos=ideal;
+  if(prev!==null&&Math.abs(ratio-1)>0.001){
+   const target=prev+Hs;let best=-1e18;
+   for(let c=ideal-256;c<=ideal+256;c+=8){
+    if(c<0||c+N>=inLen)continue;let dot=0,e=0;
+    for(let i=0;i<512;i+=4){const a=mono[c+i]||0;dot+=a*(mono[target+i]||0);e+=a*a}
+    const sc=dot/Math.sqrt(e+1e-9);if(sc>best){best=sc;pos=c}}}
+  pos=clamp(pos,0,inLen-1);
+  for(let c=0;c<chans.length;c++){const s=chans[c],dd=out[c];
+   for(let i=0;i<N;i++){const j=pos+i;if(j<inLen)dd[o+i]+=s[j]*win[i]}}
+  for(let i=0;i<N;i++)norm[o+i]+=win[i];
+  prev=pos;
+  if(++frames%300===0){if(onP)onP(o/outLen);await new Promise(r=>setTimeout(r,0))}
+ }
+ out.forEach(dd=>{for(let i=0;i<dd.length;i++)dd[i]/=Math.max(0.25,norm[i])});
+ return out.map(dd=>dd.subarray(0,outLen));
+}
+async function pitchShiftBuffer(buf,semi,onP){
+ if(Math.abs(semi)<0.05)return buf;
+ const f=Math.pow(2,semi/12),chans=[];
+ for(let c=0;c<buf.numberOfChannels;c++)chans.push(buf.getChannelData(c));
+ const st=await wsolaStretch(chans,monoData(buf),f,onP);
+ const o=AC.createBuffer(buf.numberOfChannels,buf.length,buf.sampleRate);
+ st.forEach((s,c)=>{const dd=o.getChannelData(c);
+  for(let i=0;i<dd.length;i++){const p=i*f,j=Math.floor(p),fr=p-j;
+   dd[i]=(s[j]||0)*(1-fr)+(s[j+1]||0)*fr}});
+ return o;
+}
+function desiredSemi(d){
+ return Math.round((d.keyShift+(d.keyLock?-12*Math.log2(d.rate):0))*10)/10;
+}
+function schedulePitch(d){
+ if(!AC||!d.buffer)return;
+ clearTimeout(d._pitchT);
+ d._pitchT=setTimeout(()=>renderPitch(d),650);
+}
+async function renderPitch(d){
+ const semi=desiredSemi(d),srcBuf=d.buffer;
+ if(!srcBuf||semi===d.procSemi)return;
+ if(Math.abs(semi)<0.3){d.procBuf=null;d.procSemi=semi;engineMsg(d,"");return}
+ if(d.procCache[semi]){swapProc(d,d.procCache[semi],semi);return}
+ const token=d._pitchToken=(d._pitchToken||0)+1;
+ engineMsg(d,"Key lock rendering… the deck keeps playing");
+ const out=await pitchShiftBuffer(srcBuf,semi,p=>{
+  if(token===d._pitchToken)engineMsg(d,"Key lock rendering "+Math.round(p*100)+"% — deck keeps playing")});
+ if(token!==d._pitchToken||d.buffer!==srcBuf)return;
+ d.procCache[semi]=out;
+ if(desiredSemi(d)===semi)swapProc(d,out,semi);
+}
+function swapProc(d,buf,semi){
+ const was=d.playing,p=was?d.pos():d.offset;
+ d.procBuf=buf;d.procSemi=semi;
+ if(was)d.startSrc(p);
+ engineMsg(d,(d.keyLock?"🔒 Key locked":"Key shifted")+(d.keyShift?" · "+(d.keyShift>0?"+":"")+d.keyShift+" st":"")+" · tempo "+((d.rate-1)*100).toFixed(1)+"% with no chipmunk");
+}
+function engineMsg(d,m){const e=d.el&&d.el.querySelector(".enginestatus");if(e)e.textContent=m}
+
+/* ---- beatgrid correction: refine tempo + phase, set the 1, x2 / ÷2 ---- */
+function onsetEnv(b){
+ const data=monoData(b),r=b.sampleRate,hop=512,n=Math.floor(Math.min(data.length,r*150)/hop);
+ const onset=new Float32Array(n);let lp=0,prevE=0;
+ for(let i=0;i<n;i++){let e=0,hi=0,p=data[i*hop]||0;
+  for(let j=0;j<hop;j++){const x=data[i*hop+j]||0;lp+=(x-lp)*0.06;e+=lp*lp;hi+=Math.abs(x-p);p=x}
+  const cur=Math.sqrt(e/hop)*2.2+hi/hop*0.6;
+  onset[i]=Math.max(0,cur-prevE);prevE=cur*0.72+prevE*0.28}
+ return {onset,fps:r/hop,n};
+}
+function autoGridFix(d){
+ if(!d.buffer)return toast("Load a track first");
+ engineMsg(d,"Re-listening for the grid…");
+ setTimeout(()=>{
+  const {onset,fps,n}=onsetEnv(d.buffer);
+  const base=d.bpm||detectBPMCache(d.buffer).bpm;let best=null;
+  for(let bpm=base*0.965;bpm<=base*1.035;bpm+=0.1){
+   const bf=fps*60/bpm;
+   for(let o=0;o<bf;o+=1){let sc=0,cnt=0;
+    for(let k=0;k*bf+o<n;k++){const i=Math.round(k*bf+o);
+     sc+=((onset[i]||0)+(onset[i+1]||0)*.6+(onset[i-1]||0)*.6)*(k%4===0?1.35:1);cnt++}
+    sc/=Math.max(1,cnt);
+    if(!best||sc>best.sc)best={sc,bpm,phase:o/fps}}}
+  d.bpm=Math.round(best.bpm*10)/10;d.grid=best.phase%(60/d.bpm);d.bar0=d.grid;
+  d.ui();d.drawWave();refreshPerf(d);
+  engineMsg(d,"Grid fixed: "+d.bpm.toFixed(1)+" BPM, phase re-locked. If the 1 is wrong, tap SET 1 on a downbeat.");
+ },30);
+}
+
+/* ---- colour FX: one knob per deck, release = clean ---- */
+function applyColorFX(d){
+ if(!AC||!d.colorLP)return;
+ const a=d.fxAmt,t=AC.currentTime;
+ d.crushWet.gain.setTargetAtTime(d.fxMode==="crush"?a:0,t,0.02);
+ d.fxDry.gain.setTargetAtTime(d.fxMode==="crush"?1-a:1,t,0.02);
+ d.noiseG.gain.setTargetAtTime(d.fxMode==="noise"?a*0.42:0,t,0.02);
+ d.echoSend.gain.setTargetAtTime(d.fxMode==="echo"?a*1.2:0,t,0.02);
+ if(d.fxMode==="crush")d.deckCrush.curve=crushCurve(a);
+ if(d.fxMode==="noise")d.noiseHP.frequency.setTargetAtTime(400+a*6500,t,0.03);
+ if(d.fxMode==="echo"&&a>0.02&&dlyMix)dlyMix.gain.setTargetAtTime(Math.max(FX.dlyMix,0.62),t,0.03);
+ if(d.fxMode==="echo"&&a<=0.02&&dlyMix)dlyMix.gain.setTargetAtTime(FX.dlyMix,t,0.2);
+ d.colorLP.frequency.setTargetAtTime(d.fxMode==="filter"?20000*Math.pow(0.0035,a):20000,t,0.02);
+ d.colorLP.Q.setTargetAtTime(d.fxMode==="filter"?0.8+a*5:0.71,t,0.02);
+}
+
+/* ---- sections: grid-aligned last bars, through the current stems ---- */
+function lastBars(d,bars){
+ if(!d.buffer||!d.bpm)return null;
+ const bar=60/d.bpm*4,anchor=d.bar0!=null?d.bar0:d.grid;
+ let end=anchor+Math.floor((d.pos()-anchor)/bar)*bar;
+ if(end<bar)end=clamp(d.pos()||bar*bars,0,d.buffer.duration);
+ let a=end-bar*bars;
+ if(a<0){a=0;end=Math.min(d.buffer.duration,bar*bars)}
+ return [a,clamp(end,0,d.buffer.duration)];
+}
+async function renderStemSection(d,a,b){
+ const raw=subBuffer(d.procBuf||d.buffer,a,b);
+ if(STEMS.every(k=>Math.abs(d.stems[k]-1)<0.01))return raw;
+ const ctx=new OfflineAudioContext(2,raw.length,raw.sampleRate);
+ const graph=buildStemGraph(ctx);
+ STEMS.forEach(k=>graph.gains[k].gain.value=d.stems[k]*1.12);
+ const src=ctx.createBufferSource();src.buffer=raw;
+ src.connect(graph.input);graph.output.connect(ctx.destination);src.start();
+ return ctx.startRendering();
+}
+function stemLabel(d){
+ const s=d.stems;
+ if(s.vocal>0.1&&s.drums<0.1&&s.bass<0.1&&s.other<0.1)return "acapella";
+ if(s.vocal<0.1)return "instrumental";
+ if(STEMS.some(k=>s[k]<0.9))return "stem mix";
+ return "full";
+}
+
+/* ---- remix slots + live capture (<2s: grab → pad + looping slot) ---- */
+const SLOTS=[null,null,null,null];let nextSlot=0;
+async function captureDeck(d,bars){
+ ensure();if(!d.buffer||!d.bpm)return toast("Load Deck "+d.id+" and let it analyze first");
+ const sec=lastBars(d,bars);if(!sec)return;
+ const label=stemLabel(d);
+ toast("Grabbing "+bars+" bar"+(bars>1?"s":"")+" ("+label+") off Deck "+d.id+"…");
+ let buf=await renderStemSection(d,sec[0],sec[1]);
+ const rate=S.bpm/d.bpm;
+ if(Math.abs(rate-1)>0.02&&d.keyLock)      // tempo-match to master, key stays put
+  buf=await pitchShiftBuffer(buf,-12*Math.log2(rate));
+ const name=(d.name||"Deck "+d.id).slice(0,20)+" · "+bars+"b "+label;
+ const i=firstEmptyYours();
+ BANKS[3].pads[i]=mkPad({name:name.slice(0,28),sub:"live grab · "+S.bpm+" BPM · "+label,
+  buffer:buf,pitch:12*Math.log2(rate),color:"var(--amber)"});
+ lastChopIx=i;
+ const si=SLOTS.findIndex(x=>!x);const slotIx=si>=0?si:(nextSlot++%4);
+ stopSlot(slotIx,true);
+ SLOTS[slotIx]={buf,name,rate,bpm:S.bpm,bars,on:false,src:null,vol:0.9,label};
+ renderBanks();renderPads();renderSlots();
+ toast(bars+" bars → MPC pad "+(i+1)+" + remix slot "+(slotIx+1)+". Tap the slot in LIVE to loop it on the bar.");
+}
+function launchSlot(i,now){
+ const sl=SLOTS[i];if(!sl)return;
+ const go=()=>{
+  if(sl.on){stopSlot(i);return}
+  ensure();
+  sl.gainNode=AC.createGain();sl.gainNode.gain.value=sl.vol;sl.gainNode.connect(padBus);
+  sl.src=AC.createBufferSource();sl.src.buffer=sl.buf;sl.src.loop=true;
+  sl.src.playbackRate.value=sl.rate*(S.bpm/sl.bpm);
+  sl.src.connect(sl.gainNode);sl.src.start();sl.on=true;renderSlots()};
+ if(now)go();else qDo("slot"+i,refDeck(),go,"Slot "+(i+1)+(sl.on?" out":" in"),"bar");
+}
+function stopSlot(i,quiet){
+ const sl=SLOTS[i];if(!sl||!sl.src){if(sl)sl.on=false;return}
+ try{sl.gainNode.gain.setTargetAtTime(0,AC.currentTime,0.03);
+  const s=sl.src;setTimeout(()=>{try{s.stop()}catch(e){}},140)}catch(e){}
+ sl.src=null;sl.on=false;if(!quiet)renderSlots();
+}
+
+/* ---- freeze slicer: track slips underneath, slices under your thumbs ---- */
+let FREEZE=null;
+async function freezeDeck(d,bars){
+ ensure();if(!d.buffer||!d.bpm)return toast("Load Deck "+d.id+" first");
+ const sec=lastBars(d,bars);if(!sec)return;
+ const buf=await renderStemSection(d,sec[0],sec[1]);
+ const len=buf.duration/8,slices=[];
+ for(let i=0;i<8;i++)slices.push(subBuffer(buf,i*len,(i+1)*len));
+ if(FREEZE&&FREEZE.d!==d&&FREEZE.d.duck)FREEZE.d.duck.gain.setTargetAtTime(1,AC.currentTime,0.02);
+ FREEZE={d,slices,bars,buf,label:stemLabel(d)};
+ if(d.duck)d.duck.gain.setTargetAtTime(0,AC.currentTime,0.015);   // silent, still playing
+ renderFreeze();showTab("live");
+ toast("Frozen "+bars+" bar"+(bars>1?"s":"")+" of Deck "+d.id+" — hold slices to roll them, EXIT drops you back exactly in place");
+}
+function exitFreeze(){
+ if(!FREEZE)return;
+ if(FREEZE.d.duck)FREEZE.d.duck.gain.setTargetAtTime(1,AC.currentTime,0.02);
+ toast("Back in Deck "+FREEZE.d.id+", right where the song got to");
+ FREEZE=null;renderFreeze();
+}
+
+/* ---- stem-FX transitions ---- */
+function echoTail(d,mutate,label){
+ ensure();if(!d.buffer)return toast("Load Deck "+d.id+" first");
+ if(dlyMix)dlyMix.gain.setTargetAtTime(0.78,AC.currentTime,0.02);
+ d.echoSend.gain.setTargetAtTime(1.15,AC.currentTime,0.02);   // feed the delay first
+ const go=()=>{mutate();applyStems(d);
+  d.echoSend.gain.setTargetAtTime(0,AC.currentTime,0.05);
+  setTimeout(()=>{if(dlyMix&&decks.every(x=>x.fxMode!=="echo"||x.fxAmt<=0.02))
+    dlyMix.gain.setTargetAtTime(FX.dlyMix,AC.currentTime,0.4)},60/S.bpm*8*1000);
+  toast(label)};
+ if(d.playing&&S.quantize!=="off")qDo("trans"+d.id+label,d,go,label);
+ else setTimeout(go,350);
+}
+function vocalRide(d){   // beat brakes out, center vocal keeps riding
+ ensure();if(!d.buffer||!d.playing)return toast("Deck "+d.id+" needs to be playing");
+ const p=d.pos(),graph=buildStemGraph(AC);
+ STEMS.forEach(k=>graph.gains[k].gain.value=k==="vocal"?1.15:0);
+ const src=AC.createBufferSource();src.buffer=d.procBuf||d.buffer;src.playbackRate.value=d.rate;
+ src.connect(graph.input);graph.output.connect(d.lo);src.start(0,p);
+ d.tails.push(src);
+ d.src.playbackRate.cancelScheduledValues(AC.currentTime);
+ d.src.playbackRate.setValueAtTime(d.rate,AC.currentTime);
+ d.src.playbackRate.exponentialRampToValueAtTime(0.04,AC.currentTime+60/S.bpm*2);
+ setTimeout(()=>{d.pause();d.stems={vocal:1,drums:1,bass:1,other:1};applyStems(d)},60/S.bpm*2*1000+60);
+ toast("Beat braked out — Deck "+d.id+" vocal still riding. STOP TAILS when you've landed the next track.");
+}
+function backspin(d){
+ ensure();if(!d.buffer||!d.playing)return toast("Deck "+d.id+" needs to be playing");
+ const p=d.pos();d.pause();
+ const src=AC.createBufferSource();src.buffer=reversed(d.procBuf||d.buffer);
+ src.playbackRate.setValueAtTime(d.rate*0.7,AC.currentTime);
+ src.playbackRate.exponentialRampToValueAtTime(3.2,AC.currentTime+0.65);
+ const g=AC.createGain();g.gain.setValueAtTime(0.95,AC.currentTime);
+ g.gain.setTargetAtTime(0,AC.currentTime+0.55,0.09);
+ src.connect(g);g.connect(d.in);
+ try{src.start(0,clamp(d.buffer.duration-p,0,d.buffer.duration-0.1),1.1)}catch(e){}
+ toast("Backspin — Deck "+d.id+" is yours to reload");
+}
+function stopTails(){decks.forEach(d=>{d.tails.forEach(s=>{try{s.stop()}catch(e){}});d.tails=[]})}
+
+/* ---- panic: music keeps playing, everything else lets go ---- */
+let blendTimer=null,lfoTimer=null;
+function panic(){
+ if(!AC)return;
+ Object.keys(pendingQ).forEach(k=>{clearTimeout(pendingQ[k]);delete pendingQ[k]});
+ clearInterval(blendTimer);blendTimer=null;stopLFO();stopTails();
+ if(FREEZE)exitFreeze();
+ decks.forEach(d=>{if(d.loopBeats)d.setLoop(0);
+  d.stems={vocal:1,drums:1,bass:1,other:1};d.fxAmt=0;
+  if(d.duck)d.duck.gain.setTargetAtTime(1,AC.currentTime,0.02);
+  if(d.echoSend)d.echoSend.gain.setTargetAtTime(0,AC.currentTime,0.02);
+  applyStems(d);applyColorFX(d);refreshPerf(d)});
+ SLOTS.forEach((_,i)=>stopSlot(i,true));renderSlots();
+ if(dlyMix)dlyMix.gain.setTargetAtTime(FX.dlyMix,AC.currentTime,0.1);
+ if(bus)bus.gain.setTargetAtTime(1,AC.currentTime,0.03);
+ toast("Clean. Decks still playing, stems up, loops and FX gone.");
+}
+$("#panicBtn").onclick=()=>{ensure();panic()};
+
+/* ---- quick automation: bass-swap blend + one LFO (not a piano roll) ---- */
+function blendTo(toIx,bars){
+ ensure();
+ const inc=decks[toIx],out=decks[1-toIx];
+ if(!inc.buffer)return toast("Load Deck "+inc.id+" first — then blend into it");
+ if(!inc.playing)inc.play();
+ clearInterval(blendTimer);
+ const dur=bars*4*60/S.bpm,t0=AC.currentTime,fromX=S.xfade,toX=toIx?1:0;
+ const incBass0=0,outBass0=out.stems.bass;
+ inc.stems.bass=0;applyStems(inc);
+ const st=$("#autoStatus");
+ blendTimer=setInterval(()=>{
+  const u=clamp((AC.currentTime-t0)/dur,0,1);
+  S.xfade=fromX+(toX-fromX)*(u<.5?2*u*u:1-Math.pow(-2*u+2,2)/2);
+  const x=$("#xfade");if(x)x.value=S.xfade;applyXfade();
+  out.stems.bass=outBass0*clamp(1-(u-0.42)/0.16,0,1);applyStems(out);
+  inc.stems.bass=clamp((u-0.5)/0.16,0,1);applyStems(inc);
+  if(st)st.textContent="Blending to "+inc.id+" — bar "+Math.min(bars,Math.floor(u*bars)+1)+"/"+bars+(u>0.42&&u<0.7?" · bass swapping":"");
+  if(u>=1){clearInterval(blendTimer);blendTimer=null;
+   if(st)st.textContent="Landed on Deck "+inc.id+". Deck "+out.id+" bass is out — reload it or tap ALL STEMS."}
+ },50);
+}
+const LFO={on:false,target:"filterA",bars:2,depth:0.7,t0:0};
+function stopLFO(){LFO.on=false;clearInterval(lfoTimer);lfoTimer=null;
+ const b=$("#lfoBtn");if(b){b.textContent="LFO OFF";b.classList.remove("on")}}
+function startLFO(){
+ ensure();LFO.on=true;LFO.t0=AC.currentTime;
+ clearInterval(lfoTimer);
+ lfoTimer=setInterval(()=>{
+  if(!LFO.on)return;
+  const ph=((AC.currentTime-LFO.t0)/(LFO.bars*4*60/S.bpm))%1;
+  const v=(0.5-0.5*Math.cos(ph*2*Math.PI))*LFO.depth;
+  if(LFO.target==="xfade"){S.xfade=0.5+(v-LFO.depth/2);const x=$("#xfade");if(x)x.value=S.xfade;applyXfade()}
+  else{const d=decks[LFO.target.endsWith("B")?1:0];
+   d.fxMode=LFO.target.startsWith("echo")?"echo":"filter";d.fxAmt=v;applyColorFX(d)}
+ },30);
+}
+
+/* ---- master FX chain order ---- */
+let chainOrder=["crush","drive"];const chainBypass={crush:false,drive:false};
+function applyChain(){
+ if(!AC)return;
+ bus.disconnect();crushNode.disconnect();driveNode.disconnect();
+ bus.connect(verbIn);bus.connect(dlyIn);bus.connect(flg);      // sends stay pre-chain
+ const nodes={crush:crushNode,drive:driveNode};
+ let n=bus;
+ chainOrder.filter(k=>!chainBypass[k]).forEach(k=>{n.connect(nodes[k]);n=nodes[k]});
+ n.connect(master);
+ renderChain();
+}
+
+/* ---- per-deck performance strip ---- */
+function refreshPerf(d){
+ if(!d.el)return;const el=d.el;
+ el.querySelectorAll("[data-stem]").forEach(b=>{
+  b.classList.toggle("off",d.stems[b.dataset.stem]<0.05)});
+ el.querySelectorAll("[data-stemgain]").forEach(r=>{r.value=d.stems[r.dataset.stemgain]});
+ const s=d.stems,aca=el.querySelector('[data-p="aca"]'),inst=el.querySelector('[data-p="inst"]');
+ if(aca)aca.classList.toggle("on",s.vocal>0.1&&s.drums<0.1&&s.bass<0.1&&s.other<0.1);
+ if(inst)inst.classList.toggle("on",s.vocal<0.1&&s.bass>0.1);
+ const kv=el.querySelector(".keyval");
+ if(kv)kv.textContent="KEY "+(d.keyShift>0?"+":"")+d.keyShift;
+ const kl=el.querySelector('[data-p="keylock"]');if(kl)kl.classList.toggle("on",d.keyLock);
+ const sl=el.querySelector('[data-p="slip"]');if(sl)sl.classList.toggle("on",d.slip);
+ const ag=el.querySelector(".autogainlab");
+ if(ag)ag.textContent=d.buffer?("auto-gain "+(d.autoGainOn?((d.autoDb>=0?"+":"")+d.autoDb.toFixed(1)+" dB"):"off")):"";
+}
+function wirePerf(d,el){
+ const host=el.querySelector(".perf");
+ host.innerHTML=`
+  <div class="row" style="margin-top:0"><span class="lab">Stems · spectral, instant</span>
+   <span class="lab autogainlab"></span><div class="spacer"></div>
+   <button class="pchip" data-p="autogain">AUTO-GAIN</button>
+   <button class="pchip" data-p="double">DOUBLE → ${d.ix?"A":"B"}</button></div>
+  <div class="stems">${STEMS.map(k=>`<div class="stemcell">
+    <button class="stem" data-stem="${k}">${STEMMETA[k][0]}<small>${STEMMETA[k][1]}</small></button>
+    <input type="range" data-stemgain="${k}" min="0" max="1.3" step="0.01" value="1" aria-label="Deck ${d.id} ${k} gain"></div>`).join("")}</div>
+  <div class="row">
+   <button class="bigstem aca" data-p="aca">ACAPELLA</button>
+   <button class="bigstem inst" data-p="inst">INSTRUMENTAL</button>
+   <button class="bigstem" data-p="all">ALL STEMS</button></div>
+  <div class="row">
+   <button class="pchip on" data-p="keylock">🔒 KEY LOCK</button>
+   <button class="pchip" data-p="key-">−</button><span class="keyval">KEY 0</span><button class="pchip" data-p="key+">+</button>
+   <button class="pchip" data-p="slip">SLIP</button>
+   <span class="lab">Colour</span>
+   <select data-p="fxmode" aria-label="Deck ${d.id} colour FX">
+    <option value="filter">Filter</option><option value="noise">Noise</option>
+    <option value="crush">Crush</option><option value="echo">Echo</option></select>
+   <span class="knobs" data-p="fxknob"></span>
+   <button class="pchip" data-p="fxclean">FX CLEAN</button></div>
+  <div class="row"><span class="lab">Jump</span>
+   ${[-32,-16,-8,-4,4,8,16,32].map(n=>`<button class="pchip" data-jump="${n}">${n>0?"+":""}${n}</button>`).join("")}
+   <button class="pchip" data-p="halve">LOOP ½</button><button class="pchip" data-p="double2">×2</button></div>
+  <div class="row"><span class="lab">Hold</span>
+   ${[[0.25,"ROLL ¼"],[0.5,"½"],[1,"1"],[2,"2"]].map(x=>`<button class="pchip" data-roll="${x[0]}">${x[1]}</button>`).join("")}
+   <button class="pchip" data-p="rev">◀ REV</button>
+   <span class="lab">Freeze</span>
+   ${[1,2,4].map(n=>`<button class="pchip" data-freeze="${n}">${n} BAR${n>1?"S":""}</button>`).join("")}</div>
+  <div class="row"><span class="lab">Grab → pad + slot</span>
+   ${[1,2,4].map(n=>`<button class="pchip" data-grab="${n}">${n}</button>`).join("")}
+   <span class="lab">Grid</span>
+   <button class="pchip" data-p="set1">SET 1</button>
+   <button class="pchip" data-p="autogrid">AUTO FIX</button>
+   <button class="pchip" data-p="bpm2">BPM ×2</button><button class="pchip" data-p="bpmh">÷2</button></div>
+  <p class="enginestatus"></p>
+  <p class="srcnote">Spectral stems, not AI: VOCAL is the center of the mix, so center-panned instruments ride along and wide vocals leak a little. Instant on any phone, no download — and ALL STEMS is the untouched dry track. GRAB captures whatever stems are up, tempo-matched to master with the key held.</p>`;
+ const q=s=>host.querySelector(s);
+ host.querySelectorAll("[data-stem]").forEach(b=>b.onclick=()=>{ensure();
+  const k=b.dataset.stem,on=d.stems[k]<0.05;
+  setStems(d,{[k]:on?1:0},"Deck "+d.id+" "+STEMMETA[k][0].toLowerCase()+(on?" in":" out"))});
+ host.querySelectorAll("[data-stemgain]").forEach(r=>r.oninput=()=>{ensure();
+  d.stems[r.dataset.stemgain]=+r.value;applyStems(d)});
+ q('[data-p="aca"]').onclick=()=>{ensure();setStems(d,{vocal:1.1,drums:0,bass:0,other:0},"Deck "+d.id+" acapella")};
+ q('[data-p="inst"]').onclick=()=>{ensure();setStems(d,{vocal:0,drums:1,bass:1,other:1},"Deck "+d.id+" instrumental")};
+ q('[data-p="all"]').onclick=()=>{ensure();d.stems={vocal:1,drums:1,bass:1,other:1};applyStems(d);toast("Deck "+d.id+" — full track, dry")};
+ q('[data-p="keylock"]').onclick=e=>{ensure();d.keyLock=!d.keyLock;refreshPerf(d);
+  if(!d.keyLock&&!d.keyShift){d.procBuf=null;d.procSemi=0;if(d.playing)d.startSrc(d.pos());engineMsg(d,"Key lock off — vinyl rules, tempo bends pitch")}
+  else{engineMsg(d,"");schedulePitch(d)}};
+ const keyStep=n=>{ensure();d.keyShift=clamp(d.keyShift+n,-6,6);refreshPerf(d);schedulePitch(d);
+  if(!d.buffer)toast("Key "+(d.keyShift>0?"+":"")+d.keyShift+" — applies when a track loads")};
+ q('[data-p="key-"]').onclick=()=>keyStep(-1);q('[data-p="key+"]').onclick=()=>keyStep(1);
+ q('[data-p="slip"]').onclick=()=>{ensure();d.slip=!d.slip;refreshPerf(d);
+  toast(d.slip?"Slip on — scratch and loop all you want, the song keeps its place underneath":"Slip off")};
+ q('[data-p="autogain"]').onclick=()=>{ensure();d.autoGainOn=!d.autoGainOn;
+  if(d.ag)d.ag.gain.setTargetAtTime(d.autoGainOn?(d.autoGainV||1):1,AC.currentTime,0.05);refreshPerf(d)};
+ q('[data-p="double"]').onclick=async()=>{ensure();if(!d.buffer)return toast("Load Deck "+d.id+" first");
+  const o=decks[1-d.ix],p=d.pos(),was=d.playing;
+  await o.loadBuffer(d.buffer,d.name,d.bpm,d.grid,d.key);
+  o.bar0=d.bar0;o.rate=d.rate;o.keyLock=d.keyLock;o.offset=p;
+  if(was){o.playing=true;o.startSrc(p)} o.ui();o.drawWave();refreshPerf(o);
+  toast("Instant double — same track, same spot, both decks. Juggle.")};
+ q('[data-p="fxmode"]').onchange=e=>{ensure();d.fxMode=e.target.value;applyColorFX(d)};
+ const fxKnob=makeKnob(q('[data-p="fxknob"]'),{label:"Colour",min:0,max:1,value:0,def:0,
+  color:"var(--violet)",fmt:pct,on:v=>{d.fxAmt=v;applyColorFX(d)}});
+ d.fxKnob=fxKnob;
+ q('[data-p="fxclean"]').onclick=()=>{ensure();d.fxAmt=0;fxKnob.set(0,false);applyColorFX(d)};
+ host.querySelectorAll("[data-jump]").forEach(b=>b.onclick=()=>{ensure();
+  if(!d.buffer||!d.bpm)return toast("Load a track first");
+  const n=+b.dataset.jump;
+  d.seek(clamp(d.pos()+n*60/d.bpm,0,d.buffer.duration-0.05));d.ui()});
+ q('[data-p="halve"]').onclick=()=>{if(d.loopBeats>0.25){d.loopBeats/=2;if(d.playing)d.startSrc(d.loopStart);d.ui()}};
+ q('[data-p="double2"]').onclick=()=>{if(d.loopBeats&&d.loopBeats<32){d.loopBeats*=2;if(d.playing)d.startSrc(d.loopStart);d.ui()}};
+ /* loop roll + reverse: hold to perform, release back in place */
+ host.querySelectorAll("[data-roll]").forEach(b=>{
+  let anchor=null,wasLoop=0;
+  b.addEventListener("pointerdown",e=>{e.preventDefault();ensure();
+   if(!d.buffer||!d.bpm||!d.playing)return toast("Roll needs Deck "+d.id+" playing");
+   anchor={pos:d.pos(),at:AC.currentTime};wasLoop=d.loopBeats;
+   d.loopBeats=+b.dataset.roll;d.loopStart=clamp(d.nearestBeat(anchor.pos),0,d.buffer.duration-0.05);
+   if(d.loopStart>anchor.pos)d.loopStart=clamp(d.loopStart-60/d.bpm,0,d.buffer.duration);
+   d.startSrc(d.loopStart);b.classList.add("on")});
+  const off=()=>{if(!anchor)return;b.classList.remove("on");
+   d.loopBeats=wasLoop;
+   d.startSrc(clamp(anchor.pos+(AC.currentTime-anchor.at)*d.rate,0,d.buffer.duration-0.05));
+   anchor=null;d.ui()};
+  b.addEventListener("pointerup",off);b.addEventListener("pointercancel",off);b.addEventListener("pointerleave",off)});
+ const rev=q('[data-p="rev"]');let revState=null;
+ rev.addEventListener("pointerdown",e=>{e.preventDefault();ensure();
+  if(!d.buffer||!d.playing)return toast("REV needs Deck "+d.id+" playing");
+  revState={pos:d.pos(),at:AC.currentTime};d.stopSrc();
+  const src=AC.createBufferSource();src.buffer=reversed(d.procBuf||d.buffer);
+  src.playbackRate.value=d.rate;src.connect(d.in);
+  src.start(0,clamp(d.buffer.duration-revState.pos,0,d.buffer.duration-0.05));
+  revState.src=src;rev.classList.add("on")});
+ const revOff=()=>{if(!revState)return;rev.classList.remove("on");
+  try{revState.src.stop()}catch(e){}
+  const el2=(AC.currentTime-revState.at)*d.rate;
+  d.startSrc(clamp(d.slip?revState.pos+el2:revState.pos-el2,0,d.buffer.duration-0.05));
+  revState=null};
+ rev.addEventListener("pointerup",revOff);rev.addEventListener("pointercancel",revOff);rev.addEventListener("pointerleave",revOff);
+ host.querySelectorAll("[data-freeze]").forEach(b=>b.onclick=()=>freezeDeck(d,+b.dataset.freeze));
+ host.querySelectorAll("[data-grab]").forEach(b=>b.onclick=()=>captureDeck(d,+b.dataset.grab));
+ q('[data-p="set1"]').onclick=()=>{ensure();if(!d.buffer||!d.bpm)return toast("Load a track first");
+  d.grid=d.pos();d.bar0=d.pos();d.drawWave();
+  engineMsg(d,"The 1 is here ("+fmt(d.pos())+"). Loops, scenes and quantize now count from this downbeat.")};
+ q('[data-p="autogrid"]').onclick=()=>{ensure();autoGridFix(d)};
+ q('[data-p="bpm2"]').onclick=()=>{if(d.bpm){d.bpm=Math.min(220,d.bpm*2);d.ui();d.drawWave()}};
+ q('[data-p="bpmh"]').onclick=()=>{if(d.bpm){d.bpm=Math.max(55,d.bpm/2);d.ui();d.drawWave()}};
+ refreshPerf(d);
+}
+
+/* ---- scenes: Ableton-style launch, legato (position never resets) ---- */
+const SCENES=[
+ {name:"INTRO",pat:1,note:"hats · chord · space",fx:null,state:null},
+ {name:"BUILD",pat:2,note:"rolling hats + riser",fx:"riser",state:null},
+ {name:"DROP",pat:0,note:"the full beat + impact",fx:"impact",state:null},
+ {name:"BREAK",pat:3,note:"halftime · queens answer",fx:null,state:null}];
+let sceneOn=-1;
+function seedScenes(){
+ const empty=i=>PATTERNS[i].every(l=>l.every(v=>!v));
+ if(empty(1))PATTERNS[1]=patFrom({hat:"x.x.x.x.x.x.x.x.",ohat:"..x...x...x...x.",chord:"x...............",vox1:"............x..."});
+ if(empty(2))PATTERNS[2]=patFrom({kick:"x...x...x...x...",clap:"....x.......x...",hat:"xxxxxxxxxxxxxxxx",chord:"x.......x......."});
+ if(empty(3))PATTERNS[3]=patFrom({kick:"x......x........",snare:"........x.......",hat:"x.ox.x.ox.ox.x.o","808":"x...............",vox1:"x...............",vox2:"........x......."});
+}
+function launchScene(i){
+ ensure();const sc=SCENES[i];
+ const go=()=>{
+  sceneOn=i;
+  if(sc.state){
+   patIx=sc.state.pat;setBPM(sc.state.bpm);
+   S.xfade=sc.state.xfade;const x=$("#xfade");if(x)x.value=S.xfade;applyXfade();
+   sc.state.stems.forEach((st,di)=>{decks[di].stems=Object.assign({},st);applyStems(decks[di])});
+   sc.state.slots.forEach((on,si)=>{if(SLOTS[si]&&SLOTS[si].on!==on)launchSlot(si,true)});
+  }else patIx=sc.pat;
+  renderSeq();
+  if(!S.seqOn)setBeat(true);            // already running = legato, step keeps counting
+  if(sc.fx==="riser")playPad(mkPad({buffer:SYNTH.riser({decay:60/S.bpm*4})}),AC.currentTime,0.8);
+  if(sc.fx==="impact"){playPad(mkPad({synth:"impact"}),AC.currentTime,0.9);
+   if(CLIPBUF.whoop)playPad(mkPad({clip:"whoop"}),AC.currentTime,1)}
+  renderScenes();toast(sc.name+" — on the bar, position kept")};
+ qDo("scene",refDeck(),go,"Scene "+sc.name,"bar");
+ const el=$$(".scene")[i];if(el&&S.quantize!=="off"){el.classList.add("pending");
+  setTimeout(()=>el.classList.remove("pending"),quantDelay(refDeck(),"bar")*1000+80)}
+}
+function captureScene(i){
+ SCENES[i].state={pat:patIx,bpm:S.bpm,xfade:S.xfade,
+  stems:decks.map(d=>Object.assign({},d.stems)),
+  slots:SLOTS.map(s=>!!(s&&s.on))};
+ renderScenes();
+ toast(SCENES[i].name+" captured: pattern "+"ABCD"[patIx]+", "+S.bpm+" BPM, stems, crossfader, slots. Launch it any time.");
+}
+function renderScenes(){
+ const host=$("#scenes");if(!host)return;host.innerHTML="";
+ SCENES.forEach((sc,i)=>{
+  const b=document.createElement("button");b.className="scene"+(sceneOn===i?" on":"");
+  b.innerHTML=`<b></b><small></small><small>${sc.state?"● your capture · pattern "+"ABCD"[sc.state.pat]:"pattern "+"ABCD"[sc.pat]}</small>`;
+  b.querySelector("b").textContent=sc.name;
+  b.querySelectorAll("small")[0].textContent=sc.note;
+  b.onclick=()=>launchScene(i);host.appendChild(b)});
+}
+function renderSlots(){
+ const host=$("#slots");if(!host)return;host.innerHTML="";
+ SLOTS.forEach((sl,i)=>{
+  const d=document.createElement("div");d.className="slot"+(sl&&sl.on?" on":"");
+  if(!sl){d.innerHTML=`<button disabled style="opacity:.45">SLOT ${i+1}<br>empty</button>
+    <span class="lab">GRAB on a deck fills this</span>`}
+  else{d.innerHTML=`<button></button><span class="lab"></span>
+    <input type="range" min="0" max="1.2" step="0.01" value="${sl.vol}" aria-label="Slot ${i+1} volume">`;
+   d.querySelector("button").textContent=(sl.on?"❚❚ ":"▶ ")+sl.name;
+   d.querySelector(".lab").textContent=sl.bars+" bars · "+sl.label+" · in sync";
+   d.querySelector("button").onclick=()=>launchSlot(i);
+   d.querySelector("input").oninput=e=>{sl.vol=+e.target.value;
+    if(sl.gainNode)sl.gainNode.gain.setTargetAtTime(sl.vol,AC.currentTime,0.02)}}
+  host.appendChild(d)});
+}
+function renderFreeze(){
+ const host=$("#freezeHost");if(!host)return;
+ if(!FREEZE){host.innerHTML=`<p class="srcnote">Nothing frozen. While a deck plays, tap FREEZE 1 / 2 / 4 BARS on it — the track keeps playing silently underneath, its last bars land here as 8 slices. Hold a slice to roll it, EXIT drops you back exactly in place.</p>`;return}
+ host.innerHTML=`<div class="row"><b>Deck ${FREEZE.d.id} frozen</b>
+   <span class="lab">${FREEZE.bars} bars · ${FREEZE.label} · song still moving underneath</span>
+   <div class="spacer"></div>
+   <button class="ghost" id="freezeMpc">Slices → MPC</button>
+   <button class="primary" id="freezeExit">EXIT FREEZE</button></div>
+  <div class="slicepads" style="margin-top:10px">${FREEZE.slices.map((_,i)=>
+   `<button class="slicepad" data-slice="${i}">${i+1}</button>`).join("")}</div>`;
+ host.querySelector("#freezeExit").onclick=exitFreeze;
+ host.querySelector("#freezeMpc").onclick=()=>{
+  FREEZE.slices.forEach((buf,i)=>BANKS[3].pads[i]=mkPad({
+   name:"Freeze "+FREEZE.d.id+" "+(i+1),sub:"slice "+(i+1)+"/8 · "+FREEZE.label,
+   buffer:buf,choke:1,color:"var(--violet)"}));
+  bankIx=3;renderBanks();renderPads();renderPadEditor();
+  toast("8 slices on the MPC Yours bank — choke group on")};
+ host.querySelectorAll("[data-slice]").forEach(b=>{
+  let src=null,g=null;
+  b.addEventListener("pointerdown",e=>{e.preventDefault();ensure();if(!FREEZE)return;
+   src=AC.createBufferSource();src.buffer=FREEZE.slices[+b.dataset.slice];
+   src.loop=true;src.playbackRate.value=FREEZE.d.rate;
+   g=AC.createGain();g.gain.value=1;src.connect(g);g.connect(padBus);src.start();
+   b.classList.add("hit")});
+  const off=()=>{b.classList.remove("hit");
+   if(src){try{g.gain.setTargetAtTime(0,AC.currentTime,0.015);
+    const s=src;setTimeout(()=>{try{s.stop()}catch(e){}},90)}catch(e){}src=null}};
+  b.addEventListener("pointerup",off);b.addEventListener("pointercancel",off);b.addEventListener("pointerleave",off)});
+}
+function renderChain(){
+ const host=$("#chainBox");if(!host)return;
+ host.innerHTML=`<span class="lab">Decks+pads →</span>`+chainOrder.map(k=>
+  `<button class="chainnode ${chainBypass[k]?"byp":""}" data-chain="${k}" title="Tap to bypass">${k==="crush"?"BITCRUSH":"DRIVE"}</button><span class="lab">→</span>`).join("")+
+  `<span class="chainnode">LIMITER</span>
+   <button class="pchip" id="chainSwap">⇄ SWAP ORDER</button>`;
+ host.querySelectorAll("[data-chain]").forEach(b=>b.onclick=()=>{ensure();
+  chainBypass[b.dataset.chain]=!chainBypass[b.dataset.chain];applyChain()});
+ host.querySelector("#chainSwap").onclick=()=>{ensure();
+  chainOrder=chainOrder.slice().reverse();applyChain();
+  toast(chainOrder[0]==="drive"?"Drive into crush — hotter, nastier":"Crush into drive — glued and tamed")};
+}
+
+/* ---- LIVE tab ---- */
+(function liveTab(){
+ seedScenes();
+ const host=$("#tab-live");
+ host.innerHTML=`
+ <div class="panel">
+  <div class="row"><h2>Scenes</h2><span class="lab">one tap · lands on the bar · legato</span>
+   <div class="spacer"></div><button class="pchip" id="fillBtn">🥁 FILL NEXT BAR</button></div>
+  <p class="sub">Intro, build, drop, break — order decided live, never a timeline. The beat never resets its position. CAPTURE stores the whole moment (pattern, BPM, both decks' stems, crossfader, remix slots) into a scene; launching brings it all back on the bar.</p>
+  <div class="scenes" id="scenes"></div>
+  <div class="row" style="margin-top:8px"><span class="lab">Capture this moment →</span>
+   ${SCENES.map((s,i)=>`<button class="pchip" data-cap="${i}">${s.name}</button>`).join("")}</div>
+ </div>
+ <div class="livegrid" style="margin-top:12px">
+  <div class="panel"><h2>Freeze slicer</h2><div id="freezeHost" style="margin-top:8px"></div></div>
+  <div class="panel"><h2>Remix slots</h2>
+   <p class="sub">Live grabs loop here, tempo-matched to master with the key held, in and out on the bar. Layer an acapella over the other deck's instrumental — that's the mashup, no prep.</p>
+   <div class="slots" id="slots"></div></div>
+ </div>
+ <div class="livegrid" style="margin-top:12px">
+  <div class="panel"><h2>Stem transitions</h2>
+   <p class="sub">The fastest clean exits there are: the stem leaves through a tempo-locked echo tail, on the bar. VOCAL RIDE brakes the beat out while the center vocal keeps going over whatever you bring in next.</p>
+   <div class="row"><span class="lab">Deck</span>
+    <button class="pchip on" data-tdeck="0">A</button><button class="pchip" data-tdeck="1">B</button>
+    <div class="spacer"></div><button class="pchip danger" id="stopTails">STOP TAILS</button></div>
+   <div class="row" style="margin-top:9px">
+    <button class="ghost" data-trans="vocal">Vocal echo out</button>
+    <button class="ghost" data-trans="inst">Instrumental echo</button>
+    <button class="ghost" data-trans="drums">Drums echo</button>
+    <button class="ghost" data-trans="ride">Vocal ride · brake beat</button>
+    <button class="ghost" data-trans="spin">Backspin</button></div>
+   <p class="srcnote">Hold-to-apply lives on the decks: ROLL, REV and the colour knob all exit clean the second you let go or tap FX CLEAN.</p>
+  </div>
+  <div class="panel"><h2>Quick automation</h2>
+   <p class="sub">Two moves, no drawing: a bass-swap blend that does the 8 bars for you, and one tempo-locked LFO. Hands stay on the pads.</p>
+   <div class="row">
+    <button class="primary" data-blend="1">Blend → B · 8 bars</button>
+    <button class="primary" data-blend="0">Blend → A · 8 bars</button>
+    <button class="ghost" id="blendCancel">Cancel</button></div>
+   <div class="row" style="margin-top:10px"><span class="lab">LFO</span>
+    <select id="lfoTarget" aria-label="LFO target">
+     <option value="filterA">Filter A</option><option value="filterB">Filter B</option>
+     <option value="echoA">Echo A</option><option value="echoB">Echo B</option>
+     <option value="xfade">Crossfader</option></select>
+    <select id="lfoBars" aria-label="LFO length">
+     <option value="0.5">½ bar</option><option value="1">1 bar</option>
+     <option value="2" selected>2 bars</option><option value="4">4 bars</option><option value="8">8 bars</option></select>
+    <button class="pchip" id="lfoBtn">LFO OFF</button></div>
+   <div class="sliderrow" style="margin-top:4px"><span class="lab">Depth</span>
+    <input type="range" id="lfoDepth" min="0.1" max="1" step="0.01" value="0.7" aria-label="LFO depth"><span class="v">70%</span></div>
+   <p class="status" id="autoStatus"></p>
+   <div class="row" style="margin-top:8px"><span class="lab">Master FX chain — tap a box to bypass</span></div>
+   <div class="chainbox" id="chainBox" style="margin-top:6px"></div>
+   <p class="srcnote">Reverb, echo and flanger sends stay pre-chain, limiter always last. Drive and crush amounts are on the FX tab; order and bypass are here, mid-set safe.</p>
+  </div>
+ </div>
+ <div class="livegrid" style="margin-top:12px">
+  <div class="panel"><h2>Pitch play</h2>
+   <p class="sub">Your last chop, played chromatically in F minor — the live answer to a piano roll. Grab something off a deck first, or it plays the selected MPC pad.</p>
+   <div class="slicepads" id="pitchPads">${[0,3,5,7,10,12,15,19].map(n=>
+    `<button class="slicepad" data-pitchnote="${n}">${["F","A♭","B♭","C","E♭","F′","A♭′","C′"][[0,3,5,7,10,12,15,19].indexOf(n)]}</button>`).join("")}</div>
+  </div>
+  <div class="panel"><h2>MIDI controller</h2><div id="midiHost"></div></div>
+ </div>`;
+ renderScenes();renderSlots();renderFreeze();renderChain();
+ host.querySelectorAll("[data-cap]").forEach(b=>b.onclick=()=>{ensure();captureScene(+b.dataset.cap)});
+ host.querySelector("#fillBtn").onclick=()=>{ensure();
+  const go=()=>{const step=60/S.bpm/4;
+   for(let i=0;i<16;i++)playPad(mkPad({synth:i<12?"snare":"clap"}),AC.currentTime+i*step,0.35+i*0.045);
+   playPad(mkPad({synth:"impact"}),AC.currentTime+16*step,0.8)};
+  qDo("fill",refDeck(),go,"Fill","bar")};
+ let tDeck=0;
+ host.querySelectorAll("[data-tdeck]").forEach(b=>b.onclick=()=>{tDeck=+b.dataset.tdeck;
+  host.querySelectorAll("[data-tdeck]").forEach(x=>x.classList.toggle("on",x===b))});
+ host.querySelector("#stopTails").onclick=()=>{stopTails();toast("Tails stopped")};
+ host.querySelectorAll("[data-trans]").forEach(b=>b.onclick=()=>{
+  const d=decks[tDeck],k=b.dataset.trans;
+  if(k==="vocal")echoTail(d,()=>d.stems.vocal=0,"Vocal echoed out — instrumental rolling");
+  else if(k==="inst")echoTail(d,()=>{d.stems.drums=0;d.stems.bass=0;d.stems.other=0},"Instrumental echoed out — vocal alone");
+  else if(k==="drums")echoTail(d,()=>d.stems.drums=0,"Drums echoed out");
+  else if(k==="ride")vocalRide(d);
+  else backspin(d)});
+ host.querySelectorAll("[data-blend]").forEach(b=>b.onclick=()=>blendTo(+b.dataset.blend,8));
+ host.querySelector("#blendCancel").onclick=()=>{clearInterval(blendTimer);blendTimer=null;
+  $("#autoStatus").textContent="Blend cancelled — crossfader is yours."};
+ host.querySelector("#lfoBtn").onclick=e=>{
+  if(LFO.on){stopLFO();decks.forEach(d=>{d.fxAmt=0;applyColorFX(d)});return}
+  LFO.target=$("#lfoTarget").value;LFO.bars=+$("#lfoBars").value;LFO.depth=+$("#lfoDepth").value;
+  startLFO();e.target.textContent="LFO ON";e.target.classList.add("on")};
+ host.querySelector("#lfoDepth").oninput=e=>{LFO.depth=+e.target.value;
+  e.target.nextElementSibling.textContent=Math.round(LFO.depth*100)+"%"};
+ host.querySelectorAll("[data-pitchnote]").forEach(b=>{
+  b.addEventListener("pointerdown",e=>{e.preventDefault();ensure();
+   const chop=BANKS[3]&&BANKS[3].pads[lastChopIx];
+   const p=(chop&&chop.buffer)?chop:BANKS[bankIx].pads[selPad];
+   if(!padBuffer(p))return toast("Grab a chop off a deck first — GRAB 1 / 2 / 4");
+   playPad(Object.assign({},p,{pitch:(p.pitch||0)+ +b.dataset.pitchnote,choke:5}))})});
+})();
+
+/* ---- session: scenes, chain, quantize, MIDI map ride along ---- */
+function liveState(){
+ return {quantize:S.quantize,scenes:SCENES.map(s=>s.state),chainOrder,chainBypass,
+  midiMap:MIDI.map,decks:decks.map(d=>({keyLock:d.keyLock,slip:d.slip,autoGainOn:d.autoGainOn}))};
+}
+function restoreLive(l){
+ if(l.quantize){S.quantize=l.quantize;
+  const q=QMODES.find(x=>x[0]===l.quantize);if(q)$("#quantBtn").textContent=q[1]}
+ if(l.scenes)l.scenes.forEach((st,i)=>{if(SCENES[i])SCENES[i].state=st});
+ if(l.chainOrder)chainOrder=l.chainOrder;
+ if(l.chainBypass)Object.assign(chainBypass,l.chainBypass);
+ if(l.midiMap)MIDI.map=l.midiMap;
+ (l.decks||[]).forEach((st,i)=>Object.assign(decks[i],st));
+ decks.forEach(refreshPerf);renderScenes();if(AC)applyChain();else renderChain();
+}
+
+/* ================= WEB MIDI: DDJ-400 / MPC / generic + Learn =================
+   Presets from published MIDI charts; Learn overrides anything in ten
+   seconds and rides along in the session file (nothing stored on a
+   server, no browser storage). Knobs and tempo soft-takeover so values
+   never jump; crossfader and channel faders are always live. */
+const MIDI={access:null,map:{},learn:null,preset:"auto",device:"",pickup:{},shift:false,genericBase:null};
+const MIDI_ACTIONS=[];
+["A","B"].forEach(id=>["play","cue","sync","loop4","tempo","vol","filter","acapella","instrumental",
+ "stemVocal","stemDrums","stemBass","stemOther","grab4","freeze2"].forEach(a=>MIDI_ACTIONS.push("deck"+id+"."+a)));
+MIDI_ACTIONS.push("mix.crossfader","mix.master","seq.play","rec.toggle","panic",
+ "scene.0","scene.1","scene.2","scene.3","slot.0","slot.1","slot.2","slot.3");
+for(let i=0;i<16;i++)MIDI_ACTIONS.push("pad."+i);
+
+function doAction(id,v,vel){
+ ensure();
+ const m=id.match(/^deck([AB])\.(.+)$/);
+ if(m){const d=decks[m[1]==="B"?1:0],a=m[2];
+  if(a==="play")d.toggle();
+  else if(a==="cue"){if(d.buffer){d.seek(d.cue);if(!d.playing)d.play()}}
+  else if(a==="sync")d.sync();
+  else if(a==="loop4")d.loopBeats?d.setLoop(0):qDo("loop"+d.id,d,()=>d.setLoop(4),"Loop 4");
+  else if(a==="tempo"&&v!=null){d.synced=false;d.setRate(1+(v-0.5)*0.32);
+   if(d.tempoEl)d.tempoEl.value=(d.rate-1)*100}
+  else if(a==="vol"&&v!=null){d.chanV=v*1.15;if(d.chan)d.chan.gain.setTargetAtTime(d.chanV,AC.currentTime,0.015)}
+  else if(a==="filter"&&v!=null){d.fxMode="filter";d.fxAmt=Math.abs(v-0.5)*2;applyColorFX(d)}
+  else if(a==="acapella")setStems(d,{vocal:1.1,drums:0,bass:0,other:0},"Deck "+d.id+" acapella");
+  else if(a==="instrumental")setStems(d,{vocal:0,drums:1,bass:1,other:1},"Deck "+d.id+" instrumental");
+  else if(a.startsWith("stem")){const k=a.slice(4).toLowerCase();
+   setStems(d,{[k]:d.stems[k]<0.05?1:0},"Deck "+d.id+" "+k)}
+  else if(a==="grab4")captureDeck(d,4);
+  else if(a==="freeze2")freezeDeck(d,2);
+  else if(a.startsWith("hot")){const i=+a.slice(3);
+   if(d.hot[i]==null&&d.buffer){d.hot[i]=d.bpm?d.nearestBeat(d.pos()):d.pos();d.ui()}
+   else if(d.hot[i]!=null)qDo("hot"+d.id+i,d,()=>d.seek(d.hot[i]),"Hot "+(i+1),"beat")}
+  else if(a.startsWith("loopSize")){const n=+a.slice(8);qDo("loop"+d.id,d,()=>d.setLoop(n),"Loop "+n)}
+  else if(a.startsWith("jump")){if(d.bpm)d.seek(clamp(d.pos()+ +a.slice(4)*60/d.bpm,0,d.buffer.duration-0.05))}
+  return}
+ if(id==="mix.crossfader"&&v!=null){S.xfade=v;const x=$("#xfade");if(x)x.value=v;applyXfade()}
+ else if(id==="mix.master"&&v!=null){if(master)master.gain.setTargetAtTime(v*1.25,AC.currentTime,0.02);
+  $("#masterVol").value=v*1.25}
+ else if(id==="seq.play")setBeat(!S.seqOn);
+ else if(id==="rec.toggle")$("#recBtn").click();
+ else if(id==="panic")panic();
+ else if(id.startsWith("scene."))launchScene(+id.slice(6));
+ else if(id.startsWith("slot."))launchSlot(+id.slice(5));
+ else if(id.startsWith("pad."))triggerPad(bankIx,+id.slice(4),vel||1);
+}
+function pickup(id,phys,cur){
+ if(MIDI.pickup[id]===true)return true;
+ const last=MIDI.pickup[id];
+ if(Math.abs(phys-cur)<0.07||(typeof last==="number"&&(last-cur)*(phys-cur)<0)){
+  MIDI.pickup[id]=true;return true}
+ MIDI.pickup[id]=phys;return false;
+}
+function midiPresetFor(name){
+ if(MIDI.preset!=="auto")return MIDI.preset;
+ if(/DDJ-400|DDJ-FLX4|DDJ/i.test(name))return "ddj";
+ if(/MPC|MPK|LPD/i.test(name))return "mpc";
+ return "generic";
+}
+function handleMIDI(e,deviceName){
+ const [status,num,val]=e.data,type=status&0xF0,ch=(status&0x0F)+1;
+ const isNote=type===0x90&&val>0,isCC=type===0xB0;
+ if(!isNote&&!isCC)return;
+ const key=(isNote?"note":"cc")+":"+ch+":"+num;
+ if(MIDI.learn){
+  MIDI.map[key]=MIDI.learn;
+  midiStatus("Learned: "+key+" → "+MIDI.learn+". Saved in your session file when you export it.");
+  MIDI.learn=null;const b=$("#midiLearn");if(b)b.textContent="LEARN";return}
+ if(MIDI.map[key]){doAction(MIDI.map[key],isCC?val/127:null,
+   isNote?Math.max(0.15,Math.pow(val/127,1.5)):null);return}
+ const preset=midiPresetFor(deviceName||"");
+ const vel=Math.max(0.15,Math.pow(val/127,1.5)),v=val/127;
+ if(preset==="ddj"){
+  if(isNote&&num===63&&(ch===1||ch===2)){MIDI.shift=true;setTimeout(()=>MIDI.shift=false,600);return}
+  if(ch===1||ch===2){const d=decks[ch-1],id="deck"+d.id+".";
+   if(isNote){
+    if(num===11){doAction(id+"play");led(ch,11,d.playing)}
+    else if(num===12)doAction(id+"cue");
+    else if(num===88)MIDI.shift?(d.keyLock=!d.keyLock,refreshPerf(d),schedulePitch(d)):doAction(id+"sync");
+    else if(num===77)doAction(id+"loop4");
+    else if(num===104){S.quantize=S.quantize==="off"?"bar":"off";
+     $("#quantBtn").textContent=S.quantize==="off"?"Q OFF":"Q 1 BAR"}
+   }else{
+    if(num===0&&pickup(id+"tempo",v,0.5+(d.rate-1)/0.32))doAction(id+"tempo",v);
+    else if(num===19)doAction(id+"vol",v);
+    else if(num===4&&pickup(id+"trim",v,d.gainV/1.6)){d.gainV=v*1.6;
+     if(d.trim)d.trim.gain.setTargetAtTime(d.gainV,AC.currentTime,0.02)}
+    else if([7,11,15].includes(num)){
+     const k={7:"hi",11:"mid",15:"lo"}[num];
+     if(pickup(id+k,v,0.5)){const dbv=v<0.5?-26*(1-v*2):12*(v*2-1);d.eq[k]=dbv;
+      if(d[k])d[k].gain.setTargetAtTime(dbv,AC.currentTime,0.02)}}
+    else if([33,34,35].includes(num)&&d.buffer){            // jog, Pioneer relative
+     const delta=val<64?val:val-128;
+     d.seek(clamp(d.pos()+delta*(num===34?0.012:0.004),0,d.buffer.duration-0.05))}
+   }return}
+  if(ch===7&&isCC){
+   if(num===31)doAction("mix.crossfader",v);
+   else if(num===23)doAction("deckA.filter",v);
+   else if(num===24)doAction("deckB.filter",v);
+   return}
+  if(ch===5){if(isNote&&num===71){decks.forEach(d=>{d.fxAmt=d.fxAmt?0:0.6;applyColorFX(d)})}
+   else if(isCC&&num===2){const d=refDeck();d.fxMode="echo";d.fxAmt=v;applyColorFX(d)}return}
+  if((ch===8||ch===10)&&isNote){const d=decks[ch===10?1:0],id="deck"+d.id+".";
+   if(num>=0&&num<=3)MIDI.shift?(d.hot[num]=null,d.ui()):doAction(id+"hot"+num);
+   else if(num>=4&&num<=7)doAction(id+"stem"+["Vocal","Drums","Bass","Other"][num-4]);
+   else if(num>=96&&num<=103)doAction(id+"loopSize"+[0.25,0.5,1,2,4,8,16,32][num-96]);
+   else if(num>=32&&num<=39)doAction(id+"jump"+[-1,1,-2,2,-4,4,-8,8][num-32]);
+   else if(num>=48&&num<=55)MIDI.shift?captureDeck(d,4):
+     triggerPad(bankIx,(num-48)+(ch===10?8:0),vel);
+   return}
+  return;
+ }
+ if(preset==="mpc"){
+  if(isNote&&num>=36&&num<=99){
+   const bank=Math.min(3,Math.floor((num-36)/16)),pad=(num-36)%16;
+   if(bank!==bankIx){bankIx=bank;renderBanks();renderPads()}
+   selPad=pad;triggerPad(bank,pad,vel);return}
+  if(isCC&&num>=16&&num<=23){
+   const targets=["deckA.filter","deckB.filter",null,null,"deckA.stemVocal","deckB.stemVocal",null,"mix.master"];
+   if(num===18){const d=refDeck();d.fxMode="echo";d.fxAmt=v;applyColorFX(d)}
+   else if(num===19)S.swing=v*0.5;
+   else if(targets[num-16]&&!targets[num-16].includes("stem"))doAction(targets[num-16],v);
+   else if(targets[num-16]){const d=decks[num===20?0:1];d.stems.vocal=v*1.3;applyStems(d)}
+   return}
+  return;
+ }
+ /* generic pads: plug in, pads play */
+ if(isNote){
+  if(MIDI.genericBase==null)MIDI.genericBase=(num>=36&&num<=51)?36:(num>=60&&num<=75)?60:null;
+  if(MIDI.genericBase!=null&&num>=MIDI.genericBase&&num<MIDI.genericBase+16){
+   selPad=num-MIDI.genericBase;triggerPad(bankIx,selPad,vel);return}
+  if(num>=76&&num<=79)launchScene(num-76);
+  return}
+ if(isCC){
+  if(num===7)doAction("mix.master",v);
+  else if(num===64&&val>63){const d=refDeck();d.loopBeats?d.setLoop(0):qDo("loop"+d.id,d,()=>d.setLoop(4),"Loop 4")}
+  else if(num>=1&&num<=8){
+   if(num===1)doAction("deckA.filter",v);else if(num===2)doAction("deckB.filter",v);
+   else if(num===3){const d=refDeck();d.fxMode="echo";d.fxAmt=v;applyColorFX(d)}
+   else if(num===4)S.swing=v*0.5;
+   else if(num===5||num===6){const d=decks[num-5];d.stems.bass=v*1.3;applyStems(d)}
+   else{const d=decks[num-7];d.stems.vocal=v*1.3;applyStems(d)}}
+ }
+}
+function led(ch,note,on){
+ if(!MIDI.access)return;
+ MIDI.access.outputs.forEach(o=>{try{o.send([0x90+(ch-1),note,on?127:0])}catch(e){}});
+}
+function midiStatus(m){const e=$("#midiStatus");if(e)e.textContent=m}
+(function midiUI(){
+ const host=$("#midiHost");if(!host)return;
+ if(!navigator.requestMIDIAccess){
+  host.innerHTML=`<p class="sub">Web MIDI needs Chrome or Edge on desktop/Android — iPhone Safari doesn't offer it. Nothing is missing here though: touch and the keyboard layout below are full-send.</p>
+  <p class="help"><kbd>F1</kbd>/<kbd>F2</kbd> play/cue A · <kbd>F5</kbd>/<kbd>F6</kbd> B · <kbd>F3</kbd>/<kbd>F7</kbd> sync · <kbd>F4</kbd>/<kbd>F8</kbd> loop 4 · <kbd>G</kbd> grab 4 bars · <kbd>Esc</kbd> panic · <kbd>Shift+R</kbd> record</p>`;
+  return}
+ host.innerHTML=`
+  <p class="sub">DDJ-400/FLX4, MPC/MPK pads (notes 36–51, banks included) and generic pad controllers auto-detect by name. Anything else: pick an action, hit LEARN, move the control. Tempo and EQ soft-takeover so nothing jumps; crossfader is always live.</p>
+  <div class="row"><button class="primary" id="midiConnect">Connect MIDI</button>
+   <select id="midiPreset" aria-label="MIDI preset">
+    <option value="auto">Auto-detect</option><option value="ddj">Pioneer DDJ-400 / FLX4</option>
+    <option value="mpc">Akai MPC / MPK</option><option value="generic">Generic pads</option></select></div>
+  <div class="row" style="margin-top:9px">
+   <select id="midiAction" aria-label="Action to learn" style="flex:1;min-width:150px">
+    ${MIDI_ACTIONS.map(a=>`<option value="${a}">${a}</option>`).join("")}</select>
+   <button class="pchip" id="midiLearn">LEARN</button>
+   <button class="pchip" id="midiReset">RESET MAP</button></div>
+  <div class="row" style="margin-top:8px">
+   <button class="ghost" id="midiExport">↓ Mapping JSON</button>
+   <label class="ghost" style="display:inline-flex;align-items:center;cursor:pointer">↑ Import<input type="file" id="midiImport" accept=".json,application/json" hidden></label></div>
+  <p class="status" id="midiStatus">No controller yet — plug one in and hit Connect.</p>
+  <p class="help"><kbd>F1</kbd>–<kbd>F8</kbd> decks · <kbd>G</kbd> grab · <kbd>Tab</kbd> pad bank · <kbd>Esc</kbd> panic · <kbd>Shift+R</kbd> record · <kbd>[</kbd><kbd>]</kbd> tempo A</p>`;
+ host.querySelector("#midiPreset").onchange=e=>{MIDI.preset=e.target.value;MIDI.pickup={};
+  midiStatus("Preset: "+e.target.options[e.target.selectedIndex].text)};
+ host.querySelector("#midiLearn").onclick=e=>{
+  MIDI.learn=$("#midiAction").value;e.target.textContent="MOVE A CONTROL…";
+  midiStatus("Listening — hit a pad or move a knob for "+MIDI.learn)};
+ host.querySelector("#midiReset").onclick=()=>{MIDI.map={};MIDI.pickup={};
+  midiStatus("Learned map cleared — preset is back in charge.")};
+ host.querySelector("#midiExport").onclick=()=>
+  download(new Blob([JSON.stringify(MIDI.map,null,1)],{type:"application/json"}),"dj-midi-map.json");
+ host.querySelector("#midiImport").onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{MIDI.map=JSON.parse(await f.text());midiStatus("Mapping imported: "+Object.keys(MIDI.map).length+" controls.")}
+  catch(err){midiStatus("That wasn't a mapping file.")}};
+ host.querySelector("#midiConnect").onclick=async()=>{
+  ensure();
+  try{
+   MIDI.access=await navigator.requestMIDIAccess({sysex:false});
+   const bind=()=>{
+    const names=[];
+    MIDI.access.inputs.forEach(inp=>{names.push(inp.name);
+     inp.onmidimessage=e=>handleMIDI(e,inp.name)});
+    MIDI.device=names.join(", ");
+    midiStatus(names.length?("Connected: "+names.join(" · ")+" — preset "+midiPresetFor(names[0]).toUpperCase()+". Play.")
+     :"MIDI is on, but no controller is plugged in yet. Hot-plug works — connect it any time.")};
+   MIDI.access.onstatechange=bind;bind();
+  }catch(e){midiStatus("MIDI was blocked — allow it in the browser prompt, then hit Connect again.")}};
+})();
+
+/* ---- performance keyboard (adds to the existing layout) ---- */
+document.addEventListener("keydown",e=>{
+ if(/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)||e.repeat)return;
+ const fk={F1:["deckA.play"],F2:["deckA.cue"],F3:["deckA.sync"],F4:["deckA.loop4"],
+  F5:["deckB.play"],F6:["deckB.cue"],F7:["deckB.sync"],F8:["deckB.loop4"]}[e.key];
+ if(fk){e.preventDefault();doAction(fk[0]);return}
+ if(e.key==="Escape"){panic();return}
+ if(e.key==="Tab"&&S.tab==="mpc"){e.preventDefault();
+  bankIx=(bankIx+(e.shiftKey?3:1))%4;renderBanks();renderPads();renderPadEditor();return}
+ if(e.altKey&&/^Digit[1-4]$/.test(e.code)){e.preventDefault();
+  const k=STEMS[+e.code.slice(5)-1],d=decks[0];
+  setStems(d,{[k]:d.stems[k]<0.05?1:0},"Deck A "+k);return}
+ if(e.shiftKey&&(e.key==="R")){$("#recBtn").click();return}
+ if(S.tab==="mpc")return;                       // pads own the letters there
+ const k=e.key.toLowerCase();
+ if(k==="g"){const d=refDeck();captureDeck(d,e.shiftKey?1:4)}
+ else if(k==="t")$("#tap").click();
+ else if(e.key==="[")decks[0].setRate(clamp(decks[0].rate-0.004,0.8,1.2));
+ else if(e.key==="]")decks[0].setRate(clamp(decks[0].rate+0.004,0.8,1.2));
+ else if(e.key===";")decks[1].setRate(clamp(decks[1].rate-0.004,0.8,1.2));
+ else if(e.key==="'")decks[1].setRate(clamp(decks[1].rate+0.004,0.8,1.2));
+ else if(e.key==="ArrowDown"){S.xfade=0.5;const x=$("#xfade");if(x)x.value=0.5;applyXfade()}
+});
+window.__djLive={decks,SLOTS,SCENES,doAction,handleMIDI,pitchShiftBuffer,captureDeck,
+ freezeDeck,launchScene,panic,S,quantDelay};
+
 /* build the room */
 (function init(){
  const g=$("#deckgrid");g.appendChild(deckHTML(decks[0]));g.appendChild(mixerHTML());g.appendChild(deckHTML(decks[1]));
